@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Дорожная карта развития до уверенного Middle Fullstack Developer на 12-14 месяцев">
+  <meta name="theme-color" content="#1a1d23">
+  <title>Middle Fullstack Roadmap</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header class="header">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Меню навигации">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="header-title" href="#top">
+      <span class="header-title-icon" aria-hidden="true">🗺️</span>
+      <span class="header-title-text">Middle Fullstack Roadmap</span>
+    </a>
+    <div class="header-progress" id="headerProgress" title="Прогресс по чек-листам">
+      <span class="header-progress-text"><span id="headerProgressDone">0</span> / <span id="headerProgressTotal">0</span></span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Поиск (Ctrl+K)" title="Поиск (Ctrl+K)">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Сменить тему" title="Сменить тему">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel" hidden>
+    <div class="search-inner">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="searchInput" placeholder="Поиск по дорожной карте..." autocomplete="off" spellcheck="false">
+      <span class="search-count" id="searchCount" aria-live="polite"></span>
+      <button class="icon-btn" id="searchPrev" aria-label="Предыдущее совпадение" title="Предыдущее">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+      <button class="icon-btn" id="searchNext" aria-label="Следующее совпадение" title="Следующее">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button class="icon-btn" id="searchClose" aria-label="Закрыть поиск" title="Закрыть (Esc)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Содержание">
+    <nav class="toc">
+      <p class="toc-title">Содержание</p>
+      <ol class="toc-list">
+        <li><a href="#level-assessment">Честная оценка уровня</a></li>
+        <li><a href="#critical-gaps">Критические пробелы (90 дней)</a></li>
+        <li>
+          <a href="#section-1">1. Приоритеты изучения</a>
+          <ol>
+            <li><a href="#section-1-1">1.1 Must have (0–4 мес)</a></li>
+            <li><a href="#section-1-2">1.2 High priority (4–8 мес)</a></li>
+            <li><a href="#section-1-3">1.3 Medium priority (8–14 мес)</a></li>
+            <li><a href="#section-1-4">1.4 Nice to have (14+ мес)</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#section-2">2. Техническая дорожная карта</a>
+          <ol>
+            <li><a href="#section-2-1">2.1 PHP + WordPress</a></li>
+            <li><a href="#section-2-2">2.2 Базы данных</a></li>
+            <li><a href="#section-2-3">2.3 DevOps / Deployment</a></li>
+            <li><a href="#section-2-4">2.4 Frontend + Vue 3</a></li>
+            <li><a href="#section-2-5">2.5 JavaScript / TypeScript</a></li>
+            <li><a href="#section-2-6">2.6 Архитектура и паттерны</a></li>
+            <li><a href="#section-2-7">2.7 Тестирование</a></li>
+            <li><a href="#section-2-8">2.8 Performance, Security, Debugging</a></li>
+            <li><a href="#section-2-9">2.9 Git и процессы</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#section-3">3. Computer Science Fundamentals</a>
+          <ol>
+            <li><a href="#section-3-2">3.2 Уровень 1 (обязательный)</a></li>
+            <li><a href="#section-3-3">3.3 Уровень 2 (желательный)</a></li>
+            <li><a href="#section-3-4">3.4 Уровень 3 (отложить)</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#section-4">4. Рекомендации по росту</a>
+          <ol>
+            <li><a href="#section-4-1">4.1 Личные проекты</a></li>
+            <li><a href="#section-4-2">4.2 Презентация опыта</a></li>
+            <li><a href="#section-4-3">4.3 Метрики самопроверки</a></li>
+            <li><a href="#section-4-4">4.4 Soft skills и режим</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#appendices">Приложения</a>
+          <ol>
+            <li><a href="#appendix-a">А. Книги</a></li>
+            <li><a href="#appendix-b">Б. Курсы</a></li>
+            <li><a href="#appendix-v">В. YouTube-каналы</a></li>
+            <li><a href="#appendix-g">Г. Шаблон недели</a></li>
+            <li><a href="#appendix-d">Д. Что НЕ делать</a></li>
+          </ol>
+        </li>
+        <li><a href="#final">Финальное слово</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main class="main" id="top">
+    <article class="article">
+
+      <header class="article-hero">
+        <h1>Дорожная карта развития до уверенного Middle Fullstack Developer</h1>
+        <blockquote class="hero-quote">
+          <p>Документ составлен на 12–14 месяцев под гибридный сценарий: WordPress + DevOps кормят сейчас, параллельная миграция в стек Vue 3 + TypeScript + Laravel/Node — основная цель года.</p>
+          <p>Бюджет времени: 10–15 часов в неделю × 52 недели ≈ <strong>650 часов учёбы</strong>. Этого хватит, если не распыляться. Если распыляться — не хватит даже 1000.</p>
+        </blockquote>
+      </header>
+
+      <hr>
+
+      <section id="level-assessment">
+        <h2>Честная оценка текущего уровня</h2>
+
+        <h3>Что у тебя действительно есть (по конспектам и коду в проектах)</h3>
+
+        <p><strong>Вёрстка и CSS — твёрдо, на уровне крепкого Junior+ / нижнего Middle:</strong></p>
+        <ul>
+          <li>HTML5: знаешь семантику (<code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;figure&gt;</code>/<code>&lt;figcaption&gt;</code>), модели контента, разницу block/inline/inline-block.</li>
+          <li>CSS: блочная модель, <code>box-sizing: border-box</code>, позиционирование (включая <code>sticky</code>), переменные через <code>:root</code>, Flex (включая <code>flex-grow</code>/<code>flex-shrink</code>/<code>order</code>), 2D-transform, transitions.</li>
+          <li>БЭМ — понимаешь правильно (блок не задаёт геометрию, элементы не вкладываются через двойное подчёркивание рекурсивно, миксы).</li>
+          <li>Адаптив через <code>&lt;picture&gt;</code>/<code>source</code>/<code>srcset</code>, <code>object-fit</code>, <code>object-position</code>.</li>
+          <li>SCSS, отказ от Bootstrap в пользу modern CSS — это правильное решение для 2026 года.</li>
+        </ul>
+
+        <p><strong>JavaScript — крепкий Junior+, есть зрелые места:</strong></p>
+        <ul>
+          <li>ES6+: деструктуризация, шаблонные строки, spread, default-параметры — без вопросов.</li>
+          <li>Замыкания понимаешь концептуально (счётчик через <code>counter()</code>, скрытие переменных) — это серьёзный плюс.</li>
+          <li>Прототипы, классы, <code>extends</code>, <code>super</code> — знаешь и применяешь.</li>
+          <li>Async/await, Promises, Fetch, AJAX через XMLHttpRequest — на уровне «могу написать своё API-обращение с нуля».</li>
+          <li>Геттеры/сеттеры, статические методы, модули (import/export) — есть.</li>
+          <li>Понимаешь разницу примитивов и ссылочных типов, hoisting <code>var</code> vs <code>let</code>/<code>const</code>, TDZ.</li>
+        </ul>
+
+        <p><strong>WordPress — практический Junior, движение в сторону Middle:</strong></p>
+        <ul>
+          <li>Custom Post Types, ACF/ACF Pro (включая Pro со сложными полями), shortcodes, hooks/filters, template hierarchy — на проекте <code>EuroThemeWP</code> это всё используется.</li>
+          <li>Кастомный REST API endpoint (<code>inc/rest-api-news.php</code>) — это уже не junior-задача.</li>
+          <li>Работа с WooCommerce, кастомные шаблоны (<code>kremsol/woocommerce/</code>, <code>single-product.php</code>) — норм.</li>
+          <li>Знаком с экосистемой плагинов уровня production: Relevanssi Premium, ACF Pro, Jetpack Boost, W3 Total Cache, Wordfence, WP-CLI окружение.</li>
+        </ul>
+
+        <h3>Что устарело в твоих шпаргалках (исправь в голове прямо сейчас)</h3>
+
+        <p>Шпаргалки полезные, но в них есть откровенно устаревшие куски — это нормально, JS быстро меняется. Перепиши/перепомни так:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Устаревшее в конспекте</th>
+                <th>Современная замена (2025–2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>var</code> и описание hoisting через <code>var</code></td><td>Забыть <code>var</code> навсегда. Использовать <code>let</code>/<code>const</code>. Hoisting объяснять через TDZ.</td></tr>
+              <tr><td>Префиксы <code>-webkit-</code>, <code>-moz-</code>, <code>-ms-</code> для <code>transition</code>, <code>transform</code>, <code>box-sizing</code></td><td>Не нужны с 2017 года для этих свойств. Использовать <a href="https://github.com/postcss/autoprefixer" target="_blank" rel="noopener">Autoprefixer</a> в сборке, если поддерживаешь старые браузеры.</td></tr>
+              <tr><td>Обнуление через <code>* { padding: 0; margin: 0; border: 0; }</code></td><td>Использовать <a href="https://github.com/sindresorhus/modern-normalize" target="_blank" rel="noopener">modern-normalize</a> или <a href="https://piccalil.li/blog/a-more-modern-css-reset/" target="_blank" rel="noopener">Andy Bell's CSS Reset</a>.</td></tr>
+              <tr><td><code>XMLHttpRequest</code> и ручные обработчики <code>load</code>/<code>readystatechange</code></td><td><code>fetch</code> + <code>async/await</code>. <code>XMLHttpRequest</code> нужен только для прогресс-баров загрузки больших файлов.</td></tr>
+              <tr><td>jQuery (Swiper, ScrollMagic ок, но jquery в новых проектах)</td><td>Vanilla JS + ESM-импорты. Swiper уже работает без jQuery. ScrollMagic заменён на <a href="https://gsap.com/scrolltrigger/" target="_blank" rel="noopener">GSAP ScrollTrigger</a> или нативный <a href="https://developer.mozilla.org/ru/docs/Web/API/Intersection_Observer_API" target="_blank" rel="noopener">Intersection Observer</a>.</td></tr>
+              <tr><td><code>document.write</code>, <code>document.writeln</code> (видел в примере с этажами)</td><td>Не использовать. Это сломает страницу после загрузки.</td></tr>
+              <tr><td><code>Object.create(person)</code> как способ наследования</td><td>Использовать классы (<code>class extends</code>). <code>Object.create</code> оставить для понимания прототипов.</td></tr>
+              <tr><td><code>let</code> в счётчике цикла <code>for (let I = 0; i++; I &lt; 5)</code> (опечатка регистра в конспекте)</td><td>Тут именно опечатка <code>I</code>/<code>i</code> — поправь, IDE подсветит.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Что у тебя «горит красным» (см. твой код <code>functions.php</code>)</h3>
+
+        <p>Я прочитал <code>EuroThemeWP.local/wp-content/themes/eurotheme/functions.php</code>. Это твой реальный продакшен-код. Несколько честных наблюдений (без обид — это норма для перехода с фронта на fullstack):</p>
+
+        <ol>
+          <li><strong>Всё процедурно.</strong> 30+ <code>require get_template_directory()</code>, функции висят в глобальном namespace (<code>get_unique_departments</code>, <code>acf_load_departments_field</code>). Это работает, но это код Junior. Middle-уровень — это namespaced классы, autoload через Composer (<code>composer.json</code> с PSR-4), service-container, разделение по слоям.</li>
+          <li><strong>Нет PSR-4 / Composer.</strong> WordPress сам по себе процедурный, но темы и плагины уровня middle оборачиваются в namespace типа <code>EuroTheme\Doctors\Repository</code> с автозагрузкой.</li>
+          <li><strong>N+1 запросы.</strong> В <code>get_unique_departments()</code> ты делаешь <code>get_posts</code> со всеми докторами, потом для каждого вызываешь <code>get_field()</code> — это N+1. На 200 докторах = 201 запрос в БД. Решение — <code>get_post_meta($id, '', true)</code> сразу всех мета-полей одним запросом или WP_Query с <code>'update_post_meta_cache' =&gt; true</code>.</li>
+          <li><strong>Нет тестов вообще.</strong> Ни Pest, ни PHPUnit, ни даже smoke-теста через WP-CLI.</li>
+          <li><strong>Магические строки.</strong> Имена полей ACF (<code>'euro_import_section_title'</code>) разбросаны по коду — это должны быть константы или enum.</li>
+          <li><strong>Нет типизации.</strong> PHP 8.2+ умеет union types, readonly properties, enums, <code>never</code>. У тебя в коде даже <code>: array</code> нет.</li>
+        </ol>
+
+        <h3>Итоговый честный вердикт</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Метрика</th><th>Уровень</th></tr></thead>
+            <tbody>
+              <tr><td>Вёрстка / HTML5 / CSS3</td><td>Уверенный <strong>Middle</strong> для WP-проектов</td></tr>
+              <tr><td>Vanilla JS (ES6+)</td><td><strong>Junior+ / нижний Middle</strong></td></tr>
+              <tr><td>WordPress практика</td><td><strong>Junior</strong>, движется к Middle</td></tr>
+              <tr><td>PHP вне WordPress</td><td><strong>Junior</strong> (учишь по Никсону — правильно)</td></tr>
+              <tr><td>SQL</td><td><strong>Pre-Junior / Junior</strong> (только базовый SELECT, нужен JOIN, индексы, EXPLAIN)</td></tr>
+              <tr><td>DevOps</td><td><strong>Trainee</strong> (сам признал — ок, исправимо)</td></tr>
+              <tr><td>Тестирование</td><td><strong>Нет</strong></td></tr>
+              <tr><td>TypeScript</td><td><strong>Нет</strong></td></tr>
+              <tr><td>Vue/React</td><td><strong>Нет</strong> (в планах — это правильно)</td></tr>
+              <tr><td>Архитектура / паттерны</td><td><strong>Нет</strong> (есть интуиция, но без знания терминологии)</td></tr>
+              <tr><td>CS Fundamentals (Big-O, структуры данных)</td><td><strong>Нет</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Хватает ли тебя сейчас, чтобы уверенно поддерживать <code>EuroThemeWP</code> и <code>dubDevKremsol</code> на уровне Middle?</strong> Поддерживать — да, с натягом. <strong>Развивать архитектурно</strong> (например, переписать на namespace-структуру, добавить тесты, навести порядок в кэшировании) — нет, пока не хватает. Если тебе скажут «разверни этот сайт на боевом VPS под нагрузку 100к посетителей в сутки с балансировкой и автоматическими бэкапами» — ты не справишься без серьёзной помощи. Это и есть Middle, к которому идём.</p>
+      </section>
+
+      <hr>
+
+      <section id="critical-gaps">
+        <h2>Критические пробелы — закрыть в первые 90 дней</h2>
+
+        <blockquote>
+          <p>Ниже семь пунктов, каждый из которых <strong>сейчас тормозит твой рост</strong>. Если ничего больше не делать, кроме этих семи, через 90 дней ты уже будешь крепким Middle для WP-ниши. Не пропускай ни один.</p>
+        </blockquote>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Пробел</th><th>Минимальный план закрытия</th><th>Признак, что закрыто</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>ООП в PHP</strong> (namespaces, autoload, интерфейсы, traits)</td>
+                <td>Прочитать главы 7–12 «PHP 8 в подлиннике» Котерова (изд. 2024), курс на <a href="https://phptherightway.com" target="_blank" rel="noopener">phptherightway.com</a>, переписать <code>inc/register_post_type</code> темы <code>eurotheme</code> в namespaced класс <code>EuroTheme\PostTypes\DoctorPostType</code></td>
+                <td>Можешь без гугла объяснить разницу <code>interface</code> / <code>abstract class</code> / <code>trait</code>, написать <code>composer.json</code> с PSR-4 и автозагрузкой</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>SQL уровня Middle</strong>: JOIN, индексы, EXPLAIN, нормализация</td>
+                <td>Закончить <a href="https://sql-academy.org" target="_blank" rel="noopener">sql-academy.org</a> ВСЁ (не только базу), пройти курс <a href="https://stepik.org/course/63054" target="_blank" rel="noopener">«SQL для начинающих»</a> на Stepik, прочитать «Изучаем SQL» Алана Бьюли</td>
+                <td>Понимаешь <code>EXPLAIN</code>, можешь добавить индекс и измерить эффект, знаешь когда НЕ использовать <code>SELECT *</code></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>DevOps базовый</strong> (Nginx + PHP-FPM + MariaDB + SSL + бэкапы)</td>
+                <td>См. подробный план в <a href="#section-2-3">Разделе 2.3</a>. Минимум: развернуть WP с нуля на Ubuntu VPS за 4 часа без гугла</td>
+                <td>Разворачиваешь свежую инсталляцию WP с HTTPS, бэкапом и базовой защитой за вечер</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Git pro</strong> (rebase, cherry-pick, reflog, conflict resolution)</td>
+                <td>Книга <a href="https://git-scm.com/book/ru/v2" target="_blank" rel="noopener">Pro Git</a> (бесплатна, на русском), <a href="https://learngitbranching.js.org" target="_blank" rel="noopener">learngitbranching.js.org</a> пройти <strong>полностью</strong></td>
+                <td>Разруливаешь конфликт после <code>git pull --rebase</code>, делаешь interactive rebase для squash коммитов</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>Тестирование</strong> (хотя бы один тест в жизни)</td>
+                <td>Учебник <a href="https://pestphp.com/docs/installation" target="_blank" rel="noopener">Pest PHP</a>, написать 10 unit-тестов на свои PHP-функции</td>
+                <td>Понимаешь зачем AAA-структура (Arrange–Act–Assert), различаешь unit/integration/e2e</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><strong>TypeScript базовый</strong></td>
+                <td>Официальный <a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank" rel="noopener">TypeScript Handbook</a> (есть <a href="https://typescript-lang.ru/docs/" target="_blank" rel="noopener">русский перевод</a>), 5-часовой курс <a href="https://www.totaltypescript.com/tutorials/beginners-typescript" target="_blank" rel="noopener">Total TypeScript Beginners</a> от Matt Pocock — бесплатный</td>
+                <td>Можешь типизировать функцию с union/intersection, использовать generics в утилитарной функции</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><strong>Архитектурная грамотность</strong> (SOLID, что такое слои)</td>
+                <td>Книга «Чистая архитектура» Роберта Мартина (изд. 2023), статья <a href="https://habr.com/ru/articles/688530/" target="_blank" rel="noopener">habr.com/ru/articles/688530</a> про SOLID на PHP</td>
+                <td>Можешь объяснить каждую букву SOLID на примере из своего кода, видишь нарушения в <code>functions.php</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <blockquote class="callout callout-warning">
+          <p><strong>Правило</strong>: пока эти 7 пунктов не закрыты — не лезь во Vue, в Node, в Docker, в облако. Это базовый фундамент. Без него последующие технологии будут «магией». С ним — инженерным ремеслом.</p>
+        </blockquote>
+      </section>
+
+      <hr>
+
+      <section id="section-1">
+        <h2>Раздел 1. Приоритеты изучения</h2>
+        <p>Здесь — общий тайминг и логика. Подробности «как именно учить» — в <a href="#section-2">Разделе 2</a>.</p>
+
+        <section id="section-1-1">
+          <h3>1.1. Must have — 0–4 месяца (≈ 160–200 часов)</h3>
+
+          <p><strong>Цель этапа</strong>: закрыть критические пробелы, стать твёрдым Middle для WordPress-проектов и научиться разворачивать сайты в продакшен без помощи нейросетей.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Тема</th><th>Часы</th><th>Зачем именно это</th></tr></thead>
+              <tbody>
+                <tr><td>PHP 8.x в глубину (ООП, типизация, namespaces, Composer, PSR)</td><td>60</td><td>Без этого ты не понимаешь, как устроен Laravel, Symfony, современные WP-плагины</td></tr>
+                <tr><td>SQL + MariaDB (JOIN, индексы, EXPLAIN, транзакции, нормализация)</td><td>30</td><td>80% проблем производительности живут в БД</td></tr>
+                <tr><td>DevOps базовый (Linux, Nginx, PHP-FPM, MariaDB, SSL, systemd, бэкапы)</td><td>50</td><td>Тебе уже это поручают — критично закрыть страх</td></tr>
+                <tr><td>WordPress в глубину (WP-CLI, кастомные плагины, hooks внутри, capabilities)</td><td>30</td><td>Это твой текущий хлеб, нужно делать его инженерно</td></tr>
+                <tr><td>Git pro (rebase, cherry-pick, reflog, workflows)</td><td>10</td><td>Базовая гигиена. Без этого в команде middle+ не выживешь</td></tr>
+                <tr><td>Pest/PHPUnit основы</td><td>20</td><td>Первый шаг к зрелости</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Что должен уметь к концу 4-го месяца:</strong></p>
+          <ul>
+            <li>Развернуть WP на чистом Ubuntu 24.04 VPS с HTTPS, бэкапом и Cloudflare за 2 часа без гугла на каждый шаг.</li>
+            <li>Написать кастомный плагин WordPress в виде namespaced класса с Composer и хотя бы 5 unit-тестами.</li>
+            <li>Прочитать <code>EXPLAIN</code> плана запроса и улучшить запрос добавлением индекса.</li>
+            <li>Сделать <code>git rebase -i</code> для squash и conflict-resolve без паники.</li>
+          </ul>
+
+          <p><strong>Проверки навыка (self-check):</strong></p>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-check-id="must-1"><span>Развернуть WordPress на VPS Timeweb/Selectel за один вечер.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="must-2"><span>Написать миграцию схемы БД через SQL-скрипт.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="must-3"><span>Запустить Pest-тест на свою функцию подсчёта уникальных департаментов из <code>EuroThemeWP</code>.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="must-4"><span>Засквошить 5 коммитов в одну фичу через interactive rebase.</span></label></li>
+          </ul>
+        </section>
+
+        <section id="section-1-2">
+          <h3>1.2. High priority — 4–8 месяцев (≈ 160–200 часов)</h3>
+
+          <p><strong>Цель этапа</strong>: освоить современный фронтенд (Vue 3 + TS + Vite), сделать первый full-stack pet-проект на Laravel + Vue, познакомиться с Docker.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Тема</th><th>Часы</th><th>Зачем именно это</th></tr></thead>
+              <tbody>
+                <tr><td>TypeScript глубоко (типы, generics, narrowing, utility types, conditional types)</td><td>40</td><td>Без TS в 2026 на нормальный рынок не зайдёшь</td></tr>
+                <tr><td>Vue 3 (Composition API, reactivity, Pinia, Vue Router, Suspense)</td><td>50</td><td>Твой выбор фронта, по русской документации <a href="https://ru.vuejs.org" target="_blank" rel="noopener">ru.vuejs.org</a></td></tr>
+                <tr><td>Vite, ESLint, Prettier, modern tooling</td><td>10</td><td>Базовая инфраструктура любого фронта</td></tr>
+                <tr><td>Laravel 11 (роуты, контроллеры, Eloquent, миграции, Blade, Sanctum)</td><td>50</td><td>Самый востребованный PHP-фреймворк, особенно в РФ</td></tr>
+                <tr><td>Docker + docker-compose</td><td>25</td><td>Без этого в 2026 уже стыдно</td></tr>
+                <tr><td>SOLID + GoF-паттерны (Factory, Strategy, Observer, Repository, Adapter)</td><td>25</td><td>Архитектурная грамотность</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Что должен уметь к концу 8-го месяца:</strong></p>
+          <ul>
+            <li>Написать SPA на Vue 3 + Pinia + Vue Router + Vite + TS с REST API на Laravel.</li>
+            <li>Поднять локальное окружение в <code>docker-compose</code> (PHP-FPM + Nginx + MariaDB + Redis + Adminer).</li>
+            <li>Объяснить любому коллеге каждую букву SOLID на твоих примерах.</li>
+          </ul>
+        </section>
+
+        <section id="section-1-3">
+          <h3>1.3. Medium priority — 8–14 месяцев (≈ 200–250 часов)</h3>
+
+          <p><strong>Цель этапа</strong>: дотянуть до уверенного Middle Fullstack, выйти за рамки WP, понять, как живёт большой web.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Тема</th><th>Часы</th><th>Зачем именно это</th></tr></thead>
+              <tbody>
+                <tr><td>Node.js + TypeScript (NestJS или Express)</td><td>50</td><td>Альтернативный бэк, бессерверка, BFF, чат-боты</td></tr>
+                <tr><td>CI/CD (GitHub Actions, GitLab CI)</td><td>20</td><td>Без автоматизации деплоя ты не middle</td></tr>
+                <tr><td>Redis (кэш, сессии, очереди через BullMQ/Horizon)</td><td>15</td><td>Стандартный кэш-слой, упоминается в каждой вакансии</td></tr>
+                <tr><td>REST design + основы GraphQL</td><td>15</td><td>REST с правильными статусами, идемпотентностью, версионированием</td></tr>
+                <tr><td>Performance: web vitals, кэширование, профилирование</td><td>25</td><td>LCP/INP/CLS — это сейчас спрашивают на каждом собесе</td></tr>
+                <tr><td>Security (OWASP Top 10, XSS/CSRF/SQLi глубоко, WP nonces, CSP)</td><td>25</td><td>После одного хака без этого знания тебе не доверят серьёзный проект</td></tr>
+                <tr><td>Vue Test Utils + Vitest + Playwright e2e</td><td>25</td><td>Полная пирамида тестов</td></tr>
+                <tr><td>Computer Science уровень 1 (Big-O, структуры данных, базовые алгоритмы)</td><td>50</td><td>Без этого не пройдёшь технические собесы</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Что должен уметь к концу 14-го месяца:</strong></p>
+          <ul>
+            <li>Написать REST API на Node.js + TS + Express + PostgreSQL с docker-compose и автодеплоем через GitHub Actions.</li>
+            <li>Оптимизировать WordPress-сайт до LCP &lt; 2.5s, INP &lt; 200ms.</li>
+            <li>Защититься от OWASP Top 10 в своих проектах сознательно, а не «потому что плагин так делает».</li>
+          </ul>
+        </section>
+
+        <section id="section-1-4">
+          <h3>1.4. Nice to have / Long-term — 14+ месяцев</h3>
+
+          <p><strong>Цель этапа</strong>: становление сильным Middle / подход к Senior, открытие двери в зарубежный рынок.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Тема</th><th>Зачем</th></tr></thead>
+              <tbody>
+                <tr><td>AWS (S3, EC2, RDS, CloudFront, Route53, Lambda) ИЛИ Yandex Cloud</td><td>Облака — стандарт зарубежного и крупного российского рынка</td></tr>
+                <tr><td>Kubernetes базово (Pods, Deployments, Services, Helm)</td><td>Нужно для крупного бизнеса, не для агентств</td></tr>
+                <tr><td>Nuxt 3 (SSR/SSG для Vue)</td><td>Серьёзные продуктовые сайты</td></tr>
+                <tr><td>GraphQL глубоко (Apollo, GraphQL Yoga, codegen)</td><td>Сложные клиенты с большим API</td></tr>
+                <tr><td>System Design (балансировщики, шардирование, очереди, CAP)</td><td>Обязательно для зарубежных собесов и для уровня Senior</td></tr>
+                <tr><td>Английский технический B2</td><td>Без него зарубежный рынок закрыт. Минимум B1+ — для чтения документации</td></tr>
+                <tr><td>RabbitMQ / Kafka basics</td><td>Микросервисы и асинхронные пайплайны</td></tr>
+                <tr><td>Observability (Sentry, Grafana, Prometheus, OpenTelemetry)</td><td>Зрелый продакшен</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <hr>
+
+      <section id="section-2">
+        <h2>Раздел 2. Техническая дорожная карта</h2>
+
+        <blockquote>
+          <p>Каждый подраздел: <strong>что учить</strong> → <strong>как именно</strong> (книги, курсы) → <strong>практика</strong> → <strong>критерий освоения</strong>.</p>
+        </blockquote>
+
+        <section id="section-2-1">
+          <h3>2.1. PHP + WordPress (углубление)</h3>
+
+          <h4>Что учить (по порядку)</h4>
+
+          <p><strong>Блок A. Современный PHP 8.x как язык (60 часов):</strong></p>
+          <ol>
+            <li>Типы данных, строгая типизация (<code>declare(strict_types=1);</code>), union types (<code>int|string</code>), nullable (<code>?string</code>).</li>
+            <li>ООП: классы, наследование, абстрактные классы, интерфейсы, traits, видимость (public/protected/private), final classes/methods.</li>
+            <li><strong>PHP 8 фичи</strong>: named arguments, readonly properties (8.1), enums (8.1), first-class callable syntax (<code>strlen(...)</code>), <code>never</code> return type, intersection types (8.1), DNF types (8.2), readonly classes (8.2).</li>
+            <li>Namespaces, <code>use</code>, alias через <code>as</code>.</li>
+            <li>Autoload через Composer (<code>composer.json</code>, <code>psr-4</code>, <code>composer dump-autoload</code>).</li>
+            <li>Магические методы (<code>__construct</code>, <code>__destruct</code>, <code>__get</code>, <code>__set</code>, <code>__call</code>, <code>__invoke</code>, <code>__toString</code>).</li>
+            <li>Обработка ошибок: try/catch/finally, иерархия Throwable / Exception / Error, кастомные исключения.</li>
+            <li>Работа с массивами/коллекциями: <code>array_map</code>, <code>array_filter</code>, <code>array_reduce</code>, <code>array_column</code>, <code>usort</code> с callback.</li>
+            <li>Регулярные выражения: PCRE, <code>preg_match</code>, <code>preg_replace_callback</code>.</li>
+            <li>Работа с датами через <code>DateTimeImmutable</code> (а не legacy <code>date()</code>/<code>mktime</code>).</li>
+            <li>JSON: <code>json_encode</code>/<code>json_decode</code> с <code>JSON_THROW_ON_ERROR</code>.</li>
+            <li>Композиция против наследования.</li>
+            <li>PSR стандарты: PSR-1 (basic coding), PSR-4 (autoload), PSR-12 (extended coding style), PSR-3 (logger), PSR-7 (HTTP messages).</li>
+          </ol>
+
+          <p><strong>Блок B. WordPress инженерно (40 часов):</strong></p>
+          <ol>
+            <li><strong>WP-CLI</strong>: установить, освоить <code>wp db export</code>, <code>wp search-replace</code>, <code>wp plugin list/activate</code>, <code>wp post create</code>, <code>wp cron event run</code>.</li>
+            <li><strong>Hooks system изнутри</strong>: разница <code>do_action</code> vs <code>apply_filters</code>, приоритеты, аргументы, removable hooks, debug через <a href="https://wordpress.org/plugins/query-monitor/" target="_blank" rel="noopener">Query Monitor</a>.</li>
+            <li><strong>Создание собственного плагина</strong> (не темы!) с правильной структурой:
+<pre><code class="language-text">euro-doctors/
+  ├── composer.json (PSR-4: EuroDoctors\)
+  ├── euro-doctors.php  (header только, никакого кода)
+  ├── src/
+  │   ├── Plugin.php (singleton bootstrap)
+  │   ├── PostTypes/DoctorPostType.php
+  │   ├── Repositories/DoctorRepository.php
+  │   ├── Services/DepartmentCacheService.php
+  │   └── Api/DoctorRestController.php
+  ├── tests/
+  └── vendor/</code></pre>
+            </li>
+            <li><strong>Custom Post Types и Taxonomies</strong> программно через классы.</li>
+            <li><strong>REST API</strong>: <code>register_rest_route</code>, <code>permission_callback</code>, <code>WP_REST_Response</code>, schema, аутентификация через application passwords и JWT.</li>
+            <li><strong>Capabilities и roles</strong>: <code>current_user_can</code>, <code>add_cap</code>, кастомные роли.</li>
+            <li><strong>Cron</strong>: <code>wp_schedule_event</code>, <code>wp_schedule_single_event</code>, <code>wp_unschedule_event</code>, debugging через WP-CLI.</li>
+            <li><strong>Transients API</strong> и Object Cache (Redis через <code>redis-cache</code> плагин).</li>
+            <li><strong>WP_Query</strong> глубоко: <code>meta_query</code>, <code>tax_query</code>, <code>date_query</code>, <code>'no_found_rows' =&gt; true</code>, <code>'update_post_meta_cache'</code>.</li>
+            <li><strong>Безопасность WordPress</strong>: <code>wp_nonce_field</code>/<code>wp_verify_nonce</code>, <code>sanitize_*</code>, <code>esc_*</code>, <code>wp_kses</code>, prepared statements через <code>$wpdb-&gt;prepare</code>.</li>
+            <li><strong>Gutenberg блоки</strong>: <code>block.json</code>, <code>@wordpress/scripts</code>, regblock через React (для понимания — Gutenberg построен на React).</li>
+            <li><strong>Производительность WP</strong>: opcode cache, page cache (W3 Total Cache / WP Super Cache / LiteSpeed), object cache (Redis), фрагментный кэш через transients.</li>
+          </ol>
+
+          <h4>Ресурсы</h4>
+
+          <p><strong>Книги (порядок чтения):</strong></p>
+          <ol>
+            <li><strong>«Современный PHP. Новые возможности и передовой опыт»</strong> Джош Локхарт — Питер, 2024.</li>
+            <li><strong>«PHP 8: объекты, шаблоны и методики программирования»</strong> Мэтт Зандстра, 6-е издание (2023). Это <strong>главная книга по ООП в PHP</strong>, без шуток.</li>
+            <li><strong>«Создаём динамические веб-сайты»</strong> Никсон, 7 изд. (2025) — у тебя уже есть, дочитай.</li>
+            <li><strong>«Разработка веб-приложений на WordPress»</strong> — есть у тебя.</li>
+            <li><strong>«Professional WordPress Plugin Development»</strong> Brad Williams (3rd ed., 2020) — на английском, но обязательно для middle-уровня.</li>
+          </ol>
+
+          <p><strong>Документация и интерактив:</strong></p>
+          <ul>
+            <li><a href="https://phptherightway.com" target="_blank" rel="noopener">phptherightway.com</a> — must read, на русский переведено.</li>
+            <li><a href="https://wiki.php.net/rfc" target="_blank" rel="noopener">PHP RFC</a> — следи за новыми фичами, особенно 8.3 и 8.4.</li>
+            <li><a href="https://stitcher.io/blog" target="_blank" rel="noopener">stitcher.io/blog</a> — Brent (Spatie) пишет про modern PHP практики.</li>
+            <li><a href="https://developer.wordpress.org" target="_blank" rel="noopener">developer.wordpress.org</a> — WP Code Reference.</li>
+            <li><a href="https://make.wordpress.org/cli/handbook/" target="_blank" rel="noopener">WP-CLI docs</a> — обязательно.</li>
+          </ul>
+
+          <p><strong>YouTube/курсы:</strong></p>
+          <ul>
+            <li><a href="https://laracasts.com/series/php-practitioner" target="_blank" rel="noopener">Laracasts «PHP Practitioner»</a> (платно, $19/мес, окупает себя за неделю) — на английском, простой английский, иди с субтитрами.</li>
+            <li><a href="https://www.youtube.com/playlist?list=PLM5JCEU8RFCq3uISxc-7nNNwSr6N6frYL" target="_blank" rel="noopener">«Современный PHP 8»</a> — Илья Соловьёв на YouTube, бесплатно, на русском.</li>
+            <li><a href="https://www.youtube.com/@WPCasts" target="_blank" rel="noopener">WPCasts</a> — серьёзный английский WP-канал.</li>
+          </ul>
+
+          <h4>Практика (обязательная)</h4>
+          <ol>
+            <li><strong>Переписать <code>functions.php</code> темы <code>eurotheme</code> под Composer + namespaces</strong>. Не разом — постепенно вынеси модули: doctors, departments, appointment, rest-api. Это твой самый большой growth-проект.</li>
+            <li><strong>Создать с нуля плагин</strong> <code>euro-doctors</code> (отделить логику от темы). Темы — для презентации, плагины — для функциональности. Это базовый WP-принцип.</li>
+            <li><strong>Написать WP-CLI команду</strong> для перегенерации кэша департаментов: <code>wp euro doctors:rebuild-cache</code>.</li>
+            <li><strong>Покрыть Pest-тестами</strong> хотя бы один класс репозитория докторов с моками <code>wpdb</code>.</li>
+          </ol>
+
+          <h4>Критерий освоения</h4>
+          <blockquote>
+            <p>Ты можешь без подсказок написать namespaced WP-плагин с composer.json, PSR-4 autoload, регистрацией CPT через класс, кастомным REST endpoint с аутентификацией и хотя бы 5 unit-тестами. И прочесть чужой плагин Yoast / WooCommerce / WPML, понимая, как он устроен архитектурно.</p>
+          </blockquote>
+        </section>
+
+        <section id="section-2-2">
+          <h3>2.2. Базы данных (SQL + MariaDB + немного NoSQL)</h3>
+
+          <h4>Что учить</h4>
+
+          <p><strong>Блок A. SQL Middle-уровня (30 часов):</strong></p>
+          <ol>
+            <li><strong>Базовый SELECT</strong>: ты это знаешь — <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code>, <code>OFFSET</code>, <code>GROUP BY</code>, <code>HAVING</code>.</li>
+            <li><strong>JOIN глубоко</strong>: <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>FULL OUTER</code> (в MariaDB через UNION), <code>CROSS</code>, <code>SELF JOIN</code>. Понимание, что <code>LEFT JOIN ... WHERE right_table.col IS NULL</code> = anti-join.</li>
+            <li><strong>Подзапросы</strong>: scalar subqueries, <code>IN (SELECT ...)</code>, <code>EXISTS (SELECT 1 ...)</code>, коррелированные подзапросы. Когда <code>EXISTS</code> быстрее <code>IN</code>.</li>
+            <li><strong>CTE (WITH)</strong>: рекурсивные CTE для иерархий (дерево комментариев, дерево категорий).</li>
+            <li><strong>Оконные функции</strong>: <code>ROW_NUMBER()</code>, <code>RANK()</code>, <code>DENSE_RANK()</code>, <code>LAG()</code>, <code>LEAD()</code>, <code>SUM() OVER (PARTITION BY ...)</code>. MariaDB 10.2+ их поддерживает.</li>
+            <li><strong>Индексы</strong>: B-Tree, составные индексы, leftmost prefix rule, покрывающие индексы, downsides (медленный INSERT/UPDATE).</li>
+            <li><strong>EXPLAIN</strong> и <strong>EXPLAIN ANALYZE</strong>: чтение плана, <code>type: ALL</code> vs <code>ref</code> vs <code>range</code> vs <code>const</code>, <code>Using filesort</code>, <code>Using temporary</code>.</li>
+            <li><strong>Транзакции</strong>: <code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code>, уровни изоляции (<code>READ COMMITTED</code>, <code>REPEATABLE READ</code> — дефолт MariaDB, <code>SERIALIZABLE</code>).</li>
+            <li><strong>ACID</strong>, понимание, что значит каждая буква.</li>
+            <li><strong>Нормальные формы</strong>: 1НФ, 2НФ, 3НФ, BCNF. Когда денормализация оправдана.</li>
+            <li><strong>DDL</strong>: <code>CREATE TABLE</code>, <code>ALTER TABLE</code>, <code>DROP</code>, foreign keys (<code>ON DELETE CASCADE</code>, <code>ON UPDATE</code>), <code>CHECK</code> constraints (MariaDB 10.2+).</li>
+            <li><strong>Stored procedures, triggers, views</strong> — на уровне «понимаю, видел, могу прочитать».</li>
+          </ol>
+
+          <p><strong>Блок B. MariaDB администрирование (15 часов):</strong></p>
+          <ol>
+            <li>Установка, базовый <code>mysql_secure_installation</code>.</li>
+            <li>Конфиг <code>/etc/mysql/mariadb.conf.d/50-server.cnf</code>: <code>innodb_buffer_pool_size</code> (≈ 50–70% RAM), <code>max_connections</code>, <code>query_cache_size</code> (выкл в новых версиях — устарел), <code>slow_query_log</code>.</li>
+            <li>Бэкап через <code>mariadb-dump</code> (бывший <code>mysqldump</code>), восстановление.</li>
+            <li><strong>Master-slave репликация</strong> — на уровне «понимаю, как работает».</li>
+            <li>Пользователи и привилегии: <code>GRANT</code>, <code>REVOKE</code>, principle of least privilege.</li>
+          </ol>
+
+          <p><strong>Блок C. NoSQL (10 часов, ознакомительно):</strong></p>
+          <ol>
+            <li><strong>Redis</strong>: key-value store, типы данных (string, list, hash, set, sorted set, stream), TTL, pub/sub, использование как кэш в WP/Laravel.</li>
+            <li><strong>MongoDB</strong>: документоориентированная БД, когда выбирать против реляционной (event log, гибкая схема, аналитика).</li>
+          </ol>
+
+          <h4>Ресурсы</h4>
+          <ul>
+            <li><strong>Книги:</strong>
+              <ul>
+                <li><strong>«Изучаем SQL»</strong> Алан Бьюли, 3-е изд. (2021) — лучшая для входа.</li>
+                <li><strong>«SQL для простых смертных»</strong> Виейра, 5-е изд. — классика.</li>
+                <li><strong>«High Performance MySQL»</strong> Бэйрон Шварц, 4-е изд. (2022) — для углубления, на английском.</li>
+              </ul>
+            </li>
+            <li><strong>Практика:</strong>
+              <ul>
+                <li><a href="https://sql-academy.org" target="_blank" rel="noopener">sql-academy.org</a> — ты уже там.</li>
+                <li><a href="https://sqlbolt.com" target="_blank" rel="noopener">sqlbolt.com</a> — интерактивный тренажёр.</li>
+                <li><a href="https://stepik.org/course/63054" target="_blank" rel="noopener">Stepik «Интерактивный тренажёр по SQL»</a> — Алексей Антонов, бесплатно.</li>
+                <li><a href="https://pgexercises.com" target="_blank" rel="noopener">PostgreSQL Exercises</a> — для PostgreSQL, но синтаксис похож.</li>
+                <li><a href="https://leetcode.com/studyplan/top-sql-50/" target="_blank" rel="noopener">LeetCode SQL 50</a> — must-do, 50 задач на JOIN/GROUP BY/window functions.</li>
+              </ul>
+            </li>
+            <li><strong>Документация:</strong>
+              <ul>
+                <li><a href="https://mariadb.com/kb/en/" target="_blank" rel="noopener">mariadb.com/kb/en/</a> — оф.док MariaDB.</li>
+                <li><a href="https://use-the-index-luke.com" target="_blank" rel="noopener">use-the-index-luke.com</a> — лучшее объяснение индексов, есть <a href="https://use-the-index-luke.com/ru" target="_blank" rel="noopener">русский перевод</a>.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h4>Практика</h4>
+          <ol>
+            <li>Создать схему БД для мини-CRM (users, clients, deals, deal_history) с правильными FK и индексами.</li>
+            <li>Написать запрос <strong>«топ 10 клиентов по сумме сделок за последний квартал»</strong> через <code>JOIN + GROUP BY + window function</code>.</li>
+            <li>Намеренно создать N+1 в WP-теме <code>EuroThemeWP</code> (в <code>get_unique_departments</code> он уже есть!) и переписать одним запросом через <code>$wpdb-&gt;get_results</code> с <code>JOIN wp_postmeta</code>.</li>
+            <li>Запустить <code>EXPLAIN ANALYZE</code> на этом запросе ДО и ПОСЛЕ добавления индекса по <code>meta_key</code> — измерить разницу.</li>
+          </ol>
+
+          <h4>Критерий освоения</h4>
+          <blockquote>
+            <p>Можешь спроектировать схему для приложения средней сложности (10–20 таблиц) с правильной нормализацией, индексами и FK. Читаешь план EXPLAIN и говоришь, где проблема. Знаешь, когда денормализация — это правильное решение.</p>
+          </blockquote>
+        </section>
+
+        <section id="section-2-3">
+          <h3>2.3. DevOps / Deployment (самый большой подраздел)</h3>
+
+          <blockquote class="callout callout-warning">
+            <p>Это твой самый слабый участок. <strong>Прочитай этот раздел три раза.</strong> И не пропускай практику. Без практики DevOps не учится.</p>
+          </blockquote>
+
+          <h4>Почему это критично сейчас</h4>
+          <ol>
+            <li>Тебе уже поручают деплой — это знак доверия и одновременно опасности (можешь уронить продакшен).</li>
+            <li>Middle Fullstack без DevOps в 2026 — это вакансия из 2018-го. Сейчас от тебя ждут, что ты можешь развернуть <strong>своё</strong> окружение <strong>сам</strong>.</li>
+            <li>Без DevOps ты привязан к коллеге/DevOps-инженеру. С ним — ты автономный.</li>
+          </ol>
+
+          <h4>2.3.1. Linux fundamentals (15 часов)</h4>
+          <p><strong>Темы:</strong></p>
+          <ol>
+            <li>Файловая система: <code>/etc</code>, <code>/var/log</code>, <code>/var/www</code>, <code>/home</code>, <code>/tmp</code>, <code>/opt</code>.</li>
+            <li>Права доступа: <code>chmod</code> (rwx, числовая нотация), <code>chown</code>, <code>chgrp</code>, sticky bit, setuid, setgid.</li>
+            <li>Пользователи и группы: <code>useradd</code>, <code>usermod -aG</code>, <code>passwd</code>, sudo через <code>/etc/sudoers.d/</code>.</li>
+            <li>Процессы: <code>ps aux</code>, <code>top</code>, <code>htop</code>, <code>btop</code>, <code>kill -9</code>, <code>kill -HUP</code>, signals.</li>
+            <li>Systemd: <code>systemctl status/start/stop/restart/enable/disable</code>, <code>journalctl -u nginx -f</code>, написание своего unit-файла.</li>
+            <li>Cron: <code>crontab -e</code>, <code>crontab -l</code>, синтаксис, <code>MAILTO</code>, логирование вывода (<code>&gt;&gt; /var/log/myjob.log 2&gt;&amp;1</code>).</li>
+            <li>Сеть: <code>ip a</code>, <code>ss -tulpn</code>, <code>curl -v</code>, <code>dig</code>, <code>nslookup</code>, <code>traceroute</code>, <code>tcpdump</code> (на уровне «могу прочитать»).</li>
+            <li>Логи: <code>tail -f</code>, <code>grep</code>, <code>awk</code>, <code>sed</code> (базово), <code>journalctl --since "1 hour ago"</code>.</li>
+            <li>Архивирование: <code>tar -czvf</code>, <code>tar -xzvf</code>, <code>gzip</code>, <code>unzip</code>.</li>
+            <li>SSH: ключи (<code>ssh-keygen -t ed25519</code>), <code>~/.ssh/config</code>, <code>ssh-agent</code>, <code>scp</code>, <code>rsync</code>.</li>
+          </ol>
+
+          <p><strong>Ресурсы:</strong></p>
+          <ul>
+            <li><strong>Книга</strong>: «Командная строка Linux. Полное руководство» Уильям Шоттс, 2-е изд. (2020) — лучшая на русском.</li>
+            <li><strong>Бесплатно</strong>: <a href="https://linuxjourney.com" target="_blank" rel="noopener">linuxjourney.com</a> — интерактив.</li>
+            <li><strong>YouTube</strong>: <a href="https://www.youtube.com/playlist?list=PLm_QbIc-X8gZBzfaA9LMx1u15w5KH4OYL" target="_blank" rel="noopener">«Введение в Linux»</a> — канал ADV-IT, на русском.</li>
+            <li><strong>Дистрибутив для учёбы</strong>: Ubuntu Server 24.04 LTS в VirtualBox или WSL2.</li>
+          </ul>
+
+          <h4>2.3.2. Nginx (15 часов)</h4>
+          <p><strong>Темы:</strong></p>
+          <ol>
+            <li>Архитектура (master + workers, event-driven).</li>
+            <li>Структура конфига: <code>nginx.conf</code>, <code>sites-available/</code>, <code>sites-enabled/</code>, <code>conf.d/</code>.</li>
+            <li>Server blocks (виртуальные хосты), <code>listen</code>, <code>server_name</code>.</li>
+            <li><code>location</code> блоки: точное совпадение <code>=</code>, prefix, regex <code>~</code> / <code>~*</code>, <code>^~</code>. Приоритеты.</li>
+            <li><code>try_files</code> — как работает WP rewrite через него.</li>
+            <li><code>fastcgi_pass</code> для PHP-FPM (через unix socket <code>/run/php/php8.3-fpm.sock</code> — быстрее, чем TCP).</li>
+            <li>Сжатие: gzip, brotli (через <a href="https://github.com/google/ngx_brotli" target="_blank" rel="noopener">ngx_brotli</a>).</li>
+            <li>Кэширование статики (<code>expires 1y; add_header Cache-Control "public, immutable";</code>).</li>
+            <li>Rate limiting: <code>limit_req_zone</code>, <code>limit_conn_zone</code>.</li>
+            <li>Reverse proxy: <code>proxy_pass</code>, <code>proxy_set_header</code>, <code>X-Forwarded-For</code>, <code>X-Real-IP</code>.</li>
+            <li>SSL: <code>ssl_protocols TLSv1.2 TLSv1.3</code>, OCSP stapling, HSTS.</li>
+            <li>HTTP/2 (<code>listen 443 ssl http2;</code>), HTTP/3 (QUIC — есть в Nginx 1.25+).</li>
+            <li>Custom error pages.</li>
+            <li>Логи: <code>access_log</code>, <code>error_log</code>, кастомный формат.</li>
+          </ol>
+
+          <p><strong>Готовый базовый конфиг для WordPress</strong> (положи это в <code>/etc/nginx/sites-available/example.com</code>):</p>
+
+<pre><code class="language-nginx"># Редирект http -&gt; https
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.com www.example.com;
+    return 301 https://example.com$request_uri;
+}
+
+# Редирект www -&gt; non-www (или наоборот, твой выбор)
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.example.com;
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+    return 301 https://example.com$request_uri;
+}
+
+# Основной сервер
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name example.com;
+
+    root /var/www/example.com/htdocs;
+    index index.php index.html;
+
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+    ssl_session_cache   shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    # Security headers
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+
+    # Размер загрузок (медиа в WP)
+    client_max_body_size 64M;
+
+    # Сжатие
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+
+    # WordPress permalinks
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    # PHP
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_read_timeout 300;
+    }
+
+    # Кэш статики
+    location ~* \.(jpg|jpeg|png|gif|webp|avif|ico|css|js|woff2?|svg)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # Защита служебных файлов
+    location ~ /\.(ht|git|env) {
+        deny all;
+    }
+
+    location = /wp-config.php       { deny all; }
+    location = /readme.html         { deny all; }
+    location = /license.txt         { deny all; }
+    location = /xmlrpc.php          { deny all; }  # если не нужен Jetpack/мобильное приложение
+}</code></pre>
+
+          <p><strong>Ресурсы:</strong></p>
+          <ul>
+            <li><strong>Книга</strong>: <a href="https://www.nginx.com/resources/library/complete-nginx-cookbook/" target="_blank" rel="noopener">«NGINX Cookbook»</a> от NGINX, Inc — бесплатно (зарегистрируйся).</li>
+            <li><strong>Документация</strong>: <a href="https://nginx.org/ru/docs/" target="_blank" rel="noopener">nginx.org/ru/docs/</a> — оф.док.</li>
+            <li><strong>Курс</strong>: <a href="https://www.digitalocean.com/community/tutorials/nginx-configuration-explained" target="_blank" rel="noopener">DigitalOcean Community Tutorials</a> — лучшие туториалы по DevOps.</li>
+          </ul>
+
+          <h4>2.3.3. PHP-FPM (8 часов)</h4>
+          <p><strong>Темы:</strong></p>
+          <ol>
+            <li>Что такое FastCGI Process Manager, зачем нужен.</li>
+            <li>Pools: <code>/etc/php/8.3/fpm/pool.d/www.conf</code>.</li>
+            <li>Process manager modes: <code>static</code>, <code>dynamic</code>, <code>ondemand</code>. Какой выбрать.</li>
+            <li>Параметры pm: <code>pm.max_children</code>, <code>pm.start_servers</code>, <code>pm.min_spare_servers</code>, <code>pm.max_spare_servers</code>, <code>pm.max_requests</code>.</li>
+            <li>Unix socket vs TCP (<code>listen = /run/php/php8.3-fpm.sock</code>).</li>
+            <li>OPcache: <code>opcache.enable=1</code>, <code>opcache.memory_consumption=256</code>, <code>opcache.max_accelerated_files=20000</code>, <code>opcache.validate_timestamps=0</code> (на продакшене!).</li>
+            <li>Логи slow запросов: <code>slowlog</code>, <code>request_slowlog_timeout = 5s</code>.</li>
+            <li>Лимиты: <code>memory_limit</code>, <code>upload_max_filesize</code>, <code>post_max_size</code>, <code>max_execution_time</code>.</li>
+          </ol>
+
+          <p><strong>Расчёт <code>pm.max_children</code></strong> (важно знать на собесе и для тюнинга):</p>
+
+<pre><code class="language-text">pm.max_children = (Total RAM - Reserved for OS/MariaDB) / Average PHP process memory
+
+Пример: VPS 4 ГБ RAM, MariaDB ест 1 ГБ, ОС 500 МБ, на PHP остаётся 2.5 ГБ.
+Средний PHP-FPM процесс с WordPress + Woo: ~80 МБ.
+2500 / 80 ≈ 30. Поставил pm.max_children = 25 (с запасом).</code></pre>
+
+          <p><strong>Базовый pool для production WP</strong> (<code>/etc/php/8.3/fpm/pool.d/example.conf</code>):</p>
+
+<pre><code class="language-ini">[example]
+user = www-data
+group = www-data
+listen = /run/php/php8.3-fpm-example.sock
+listen.owner = www-data
+listen.group = www-data
+listen.mode = 0660
+
+pm = dynamic
+pm.max_children = 25
+pm.start_servers = 4
+pm.min_spare_servers = 2
+pm.max_spare_servers = 8
+pm.max_requests = 500
+
+php_admin_value[memory_limit]    = 256M
+php_admin_value[upload_max_filesize] = 64M
+php_admin_value[post_max_size]   = 64M
+php_admin_value[max_execution_time] = 120
+
+slowlog = /var/log/php-fpm/example-slow.log
+request_slowlog_timeout = 5s</code></pre>
+
+          <h4>2.3.4. MariaDB на проде (10 часов)</h4>
+          <p><strong>Темы:</strong></p>
+          <ol>
+            <li>Установка: <code>apt install mariadb-server</code>.</li>
+            <li><code>mysql_secure_installation</code> — обязательно.</li>
+            <li>Создание БД и пользователя:
+<pre><code class="language-sql">CREATE DATABASE example_wp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci;
+CREATE USER 'example_user'@'localhost' IDENTIFIED BY 'strong_password_here';
+GRANT ALL PRIVILEGES ON example_wp.* TO 'example_user'@'localhost';
+FLUSH PRIVILEGES;</code></pre>
+            </li>
+            <li>Тюнинг <code>/etc/mysql/mariadb.conf.d/50-server.cnf</code>:
+<pre><code class="language-ini">innodb_buffer_pool_size = 1G        # 50-70% от RAM сервера
+innodb_log_file_size = 256M
+innodb_flush_log_at_trx_commit = 2  # компромисс между производительностью и надёжностью
+max_connections = 100
+slow_query_log = 1
+slow_query_log_file = /var/log/mysql/slow.log
+long_query_time = 2</code></pre>
+            </li>
+            <li>Бэкап:
+<pre><code class="language-bash">mariadb-dump --single-transaction --quick --routines --triggers \
+  -u example_user -p example_wp | gzip &gt; backup-$(date +%F).sql.gz</code></pre>
+            </li>
+          </ol>
+
+          <h4>2.3.5. SSL через Let's Encrypt + certbot (3 часа)</h4>
+
+<pre><code class="language-bash">sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d example.com -d www.example.com \
+  --non-interactive --agree-tos -m you@example.com
+sudo systemctl status certbot.timer    # автообновление каждые 12ч
+sudo certbot renew --dry-run           # тест автообновления</code></pre>
+
+          <blockquote>
+            <p>Сертификаты живут 90 дней, обновляются автоматически через systemd-timer <code>certbot.timer</code>. Если у тебя cron от старого certbot — отключи: <code>sudo systemctl disable certbot.timer &amp;&amp; sudo crontab -l</code>.</p>
+          </blockquote>
+
+          <h4>2.3.6. UFW + Fail2ban + базовая защита (5 часов)</h4>
+
+<pre><code class="language-bash"># UFW: разрешить SSH (поменяй порт 22 на нестандартный!), HTTP, HTTPS
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 2222/tcp    # SSH на нестандартном порту
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status verbose
+
+# Fail2ban для SSH и Nginx
+sudo apt install fail2ban
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+# Включить в jail.local: [sshd] enabled = true, [nginx-http-auth] enabled = true
+sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd</code></pre>
+
+          <p><strong>Минимальный набор «гигиены сервера»:</strong></p>
+          <ol>
+            <li>Отключить вход по паролю SSH, только ключи (<code>/etc/ssh/sshd_config</code>: <code>PasswordAuthentication no</code>, <code>PermitRootLogin no</code>, перенести SSH с 22 на 2222).</li>
+            <li>Создать non-root пользователя с sudo.</li>
+            <li><code>unattended-upgrades</code> для автоматических security-обновлений.</li>
+            <li>Swap-файл если RAM &lt; 4 ГБ:
+<pre><code class="language-bash">sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre>
+            </li>
+          </ol>
+
+          <h4>2.3.7. Пошаговый deploy WordPress (10 часов отработать)</h4>
+
+          <p><strong>Чек-лист «деплой WP за вечер с нуля»:</strong></p>
+          <ol>
+            <li>Заказать VPS (Timeweb Cloud / Selectel / Hetzner CX22 за €4 в месяц / aeza.net).</li>
+            <li>Создать DNS A-запись <code>example.com → IP</code>, подождать 5–30 мин.</li>
+            <li>SSH-вход root'ом, обновить систему: <code>apt update &amp;&amp; apt upgrade -y</code>.</li>
+            <li>Создать non-root sudo-пользователя: <code>adduser deploy &amp;&amp; usermod -aG sudo deploy</code>.</li>
+            <li>Настроить SSH-ключи, отключить пароль и root login.</li>
+            <li>UFW + Fail2ban (см. выше).</li>
+            <li>Установить LEMP-стек: <code>apt install nginx mariadb-server php8.3-fpm php8.3-mysql php8.3-curl php8.3-gd php8.3-mbstring php8.3-xml php8.3-zip php8.3-imagick php8.3-intl unzip</code>.</li>
+            <li><code>mysql_secure_installation</code>.</li>
+            <li>Создать БД (см. выше).</li>
+            <li>Установить WP-CLI:
+<pre><code class="language-bash">curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+chmod +x wp-cli.phar
+sudo mv wp-cli.phar /usr/local/bin/wp
+wp --info</code></pre>
+            </li>
+            <li>Скачать WP через WP-CLI:
+<pre><code class="language-bash">cd /var/www/example.com/htdocs
+sudo -u www-data wp core download --locale=ru_RU
+sudo -u www-data wp config create --dbname=example_wp --dbuser=example_user --dbpass=...
+sudo -u www-data wp core install --url=https://example.com --title="Example" \
+    --admin_user=admin --admin_password=... --admin_email=...</code></pre>
+            </li>
+            <li>Настроить Nginx (конфиг выше), <code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code>.</li>
+            <li>Сертификат: <code>sudo certbot --nginx -d example.com -d www.example.com</code>.</li>
+            <li>Установить Redis: <code>apt install redis-server php8.3-redis</code>, плагин <code>redis-cache</code>, активировать.</li>
+            <li>Настроить бэкапы (см. ниже).</li>
+            <li>Установить мониторинг: <code>apt install netdata</code> (опционально, открыть :19999 только для своего IP).</li>
+            <li><strong>Финальный тест</strong>: открыть сайт, <a href="https://securityheaders.com" target="_blank" rel="noopener">securityheaders.com</a>, <a href="https://ssllabs.com/ssltest/" target="_blank" rel="noopener">ssllabs.com/ssltest/</a> — должно быть A или A+.</li>
+          </ol>
+
+          <h4>2.3.8. Бэкапы (5 часов — это самое важное!)</h4>
+
+          <blockquote class="callout callout-danger">
+            <p><strong>Закон жизни</strong>: если у тебя нет бэкапа, скоро узнаешь, что значит «нет бэкапа». Все теряли продакшен. Все.</p>
+          </blockquote>
+
+          <p><strong>Минимальная стратегия: 3-2-1</strong></p>
+          <ul>
+            <li>3 копии (рабочая + 2 бэкапа)</li>
+            <li>2 разных носителя/места</li>
+            <li>1 копия off-site (другой провайдер, S3/Backblaze)</li>
+          </ul>
+
+          <p><strong>Скрипт <code>/usr/local/bin/wp-backup.sh</code>:</strong></p>
+
+<pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+SITE=example.com
+BACKUP_DIR=/var/backups/$SITE
+DATE=$(date +%Y-%m-%d_%H-%M)
+WEB_ROOT=/var/www/$SITE/htdocs
+RETENTION_DAYS=14
+
+mkdir -p "$BACKUP_DIR"
+
+# 1. Дамп БД через WP-CLI (умеет читать wp-config.php сам)
+sudo -u www-data wp db export "$BACKUP_DIR/db-$DATE.sql" --path="$WEB_ROOT"
+gzip "$BACKUP_DIR/db-$DATE.sql"
+
+# 2. Архив wp-content (без cache и без uploads, если у тебя они в S3)
+tar -czf "$BACKUP_DIR/content-$DATE.tar.gz" \
+    --exclude="wp-content/cache" \
+    --exclude="wp-content/uploads/cache" \
+    -C "$WEB_ROOT" wp-content
+
+# 3. Загрузить в облако через rclone
+rclone copy "$BACKUP_DIR/db-$DATE.sql.gz"      remote-backblaze:my-backups/$SITE/
+rclone copy "$BACKUP_DIR/content-$DATE.tar.gz" remote-backblaze:my-backups/$SITE/
+
+# 4. Удалить локальные старше N дней
+find "$BACKUP_DIR" -name "*.gz" -mtime +$RETENTION_DAYS -delete
+
+echo "Backup of $SITE done at $DATE" | logger -t wp-backup</code></pre>
+
+          <p>В crontab:</p>
+<pre><code class="language-bash">0 3 * * * /usr/local/bin/wp-backup.sh &gt;&gt; /var/log/wp-backup.log 2&gt;&amp;1</code></pre>
+
+          <p><strong>Раз в месяц — обязательно проверить восстановление:</strong></p>
+          <ol>
+            <li>Поднять локально/в Docker свежую WP.</li>
+            <li>Импортировать дамп: <code>wp db import db-...sql</code>.</li>
+            <li>Распаковать content: <code>tar -xzf content-...tar.gz</code>.</li>
+            <li>Открыть, проверить, что сайт работает.</li>
+          </ol>
+
+          <blockquote class="callout callout-warning">
+            <p>Если ты ни разу не восстанавливал бэкап — <strong>у тебя нет бэкапа</strong>. Schrödinger backup.</p>
+          </blockquote>
+
+          <h4>2.3.9. Docker и docker-compose (20 часов)</h4>
+          <p><strong>Темы:</strong></p>
+          <ol>
+            <li>Что такое контейнер, чем отличается от VM.</li>
+            <li>Образы, слои, Dockerfile, multi-stage builds.</li>
+            <li><code>docker run</code>, <code>docker exec</code>, <code>docker logs</code>, <code>docker ps</code>, <code>docker images</code>, <code>docker volume</code>.</li>
+            <li><strong>docker-compose</strong>: services, networks, volumes, depends_on, healthcheck.</li>
+            <li>Bind mounts vs named volumes.</li>
+            <li>Сети: bridge, host, none, кастомные сети.</li>
+            <li>Опубликование портов (<code>-p 8080:80</code>).</li>
+            <li>Env-переменные (<code>.env</code>-файлы).</li>
+            <li><code>docker compose up -d --build</code>.</li>
+          </ol>
+
+          <p><strong>Минимальный <code>docker-compose.yml</code> для локальной WordPress-разработки:</strong></p>
+
+<pre><code class="language-yaml">services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wppass
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:php8.3-fpm
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wppass
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: 1
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - wordpress
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./wp-content:/var/www/html/wp-content
+
+  adminer:
+    image: adminer:latest
+    ports:
+      - "8081:8080"
+
+volumes:
+  db_data:</code></pre>
+
+          <h4>2.3.10. CI/CD через GitHub Actions (15 часов)</h4>
+          <p><strong>Темы:</strong></p>
+          <ol>
+            <li>Что такое CI vs CD vs CDeploy.</li>
+            <li>Структура workflow: <code>.github/workflows/deploy.yml</code>.</li>
+            <li>Triggers: <code>on: push</code>, <code>pull_request</code>, <code>workflow_dispatch</code>, <code>schedule</code>.</li>
+            <li>Jobs, steps, runs-on, matrix builds.</li>
+            <li>Actions marketplace, частые actions: <code>actions/checkout</code>, <code>actions/setup-php</code>, <code>actions/setup-node</code>.</li>
+            <li>Secrets и environments.</li>
+            <li>Деплой через SSH (<code>appleboy/ssh-action</code>).</li>
+          </ol>
+
+          <p><strong>Пример workflow для деплоя WP-темы:</strong></p>
+
+<pre><code class="language-yaml">name: Deploy theme
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+
+      - name: Install deps
+        run: composer install --no-dev --optimize-autoloader
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run tests
+        run: vendor/bin/pest
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /var/www/example.com/htdocs/wp-content/themes/eurotheme
+            git pull origin main
+            composer install --no-dev --optimize-autoloader
+            sudo -u www-data wp cache flush --path=/var/www/example.com/htdocs</code></pre>
+
+          <h4>2.3.11. Мониторинг и логи (5 часов)</h4>
+          <ul>
+            <li><strong>htop / btop</strong> — для быстрого взгляда на сервер.</li>
+            <li><strong>journalctl -u nginx -f</strong>, <code>journalctl --since "1 hour ago"</code>.</li>
+            <li><strong>logrotate</strong>: <code>/etc/logrotate.d/nginx</code> — чтобы логи не съели диск.</li>
+            <li><strong>Netdata</strong> (<code>apt install netdata</code>) — красивый dashboard для VPS, открыть только для своего IP через UFW.</li>
+            <li><strong>uptime-kuma</strong> — self-hosted мониторинг доступности.</li>
+            <li><strong>Sentry</strong> для приложения — обязательно для production проекта.</li>
+          </ul>
+
+          <h4>Ресурсы для DevOps в целом</h4>
+          <ul>
+            <li><strong>Книги:</strong>
+              <ul>
+                <li>«Linux. Полное руководство» Колисниченко (изд. 2024) — на русском.</li>
+                <li>«Командная строка Linux» Уильям Шоттс — мастхэв.</li>
+                <li>«Управление IT-инфраструктурой» — серия от Yandex Practicum, бесплатно в открытом доступе.</li>
+              </ul>
+            </li>
+            <li><strong>Курсы:</strong>
+              <ul>
+                <li><a href="https://www.digitalocean.com/community/tutorials" target="_blank" rel="noopener">DigitalOcean Tutorials</a> — лучшее по DevOps, на английском, простым языком.</li>
+                <li><a href="https://practicum.yandex.ru" target="_blank" rel="noopener">Yandex Practicum «DevOps для эксплуатации и разработки»</a> — платный, но качественный.</li>
+                <li><a href="https://slurm.io" target="_blank" rel="noopener">Slurm «Linux. Базовый курс»</a> — российский провайдер DevOps-курсов.</li>
+              </ul>
+            </li>
+            <li><strong>YouTube:</strong>
+              <ul>
+                <li><a href="https://www.youtube.com/@TechWorldwithNana" target="_blank" rel="noopener">TechWorld with Nana</a> — DevOps от и до, на английском (понятный).</li>
+                <li><a href="https://roadmap.sh/devops" target="_blank" rel="noopener">DevOps Roadmap (roadmap.sh)</a> — визуальная карта.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h4>Практика DevOps (без неё ничего не работает)</h4>
+          <ol>
+            <li><strong>Деплой 1 (бесплатный)</strong>: подними локально в Docker LEMP-стек + WP, открой на <code>localhost:8080</code>. 2 часа.</li>
+            <li><strong>Деплой 2 (тренировочный)</strong>: возьми VPS на 7 дней за €1 на Hetzner, разверни WP с нуля по чек-листу выше. Снеси, повтори 3 раза.</li>
+            <li><strong>Деплой 3 (боевой)</strong>: разверни один из своих учебных WP-сайтов на постоянном VPS. Подключи Cloudflare, домен, SSL.</li>
+            <li><strong>Сценарий «упал сайт»</strong>: намеренно сломай конфиг nginx, изучи <code>nginx -t</code>, <code>journalctl -u nginx</code>, <code>tail -f /var/log/nginx/error.log</code>. Восстанови за 5 минут.</li>
+            <li><strong>Бэкап-восстановление</strong>: восстанови сайт на новом VPS из бэкапа. Это самый важный навык DevOps.</li>
+          </ol>
+
+          <h4>Критерий освоения DevOps</h4>
+          <blockquote>
+            <p>Тебе говорят «нужно завтра поднять сайт». Ты отвечаешь «к концу дня будет, без вопросов». Без гугла на каждый шаг, без нейросети. С пониманием, какой <code>pm.max_children</code> поставить, как настроить бэкапы и куда смотреть, если что-то упало.</p>
+          </blockquote>
+        </section>
+
+        <section id="section-2-4">
+          <h3>2.4. Frontend (улучшение + Vue.js 3)</h3>
+
+          <h4>2.4.1. Современный CSS (15 часов)</h4>
+          <p>Твои шпаргалки покрывают ~70% CSS, но есть пробелы 2022–2025 годов:</p>
+          <ol>
+            <li><strong>Container Queries</strong> (<code>@container</code>) — медиа-запросы по родителю, а не по viewport. Game-changer для компонентного дизайна.</li>
+            <li><strong>CSS Grid + subgrid</strong> — мощнее, чем flex для двумерных layout. Subgrid (2023) позволяет дочерним элементам наследовать линии grid родителя.</li>
+            <li><strong><code>:has()</code></strong> — родительский селектор. Например, <code>.card:has(img)</code> — карточка, у которой есть <code>&lt;img&gt;</code>.</li>
+            <li><strong><code>:is()</code>, <code>:where()</code></strong> — группировка селекторов с разной специфичностью.</li>
+            <li><strong>Cascade Layers</strong> (<code>@layer</code>) — управление приоритетом CSS-каскадов, спасает от <code>!important</code>.</li>
+            <li><strong>CSS Nesting</strong> (нативный, не SCSS) — теперь работает во всех браузерах с 2023.</li>
+            <li><strong><code>color-mix()</code>, <code>color-contrast()</code>, OKLCH</strong> — современные цветовые функции, перцептивно равномерные.</li>
+            <li><strong>View Transitions API</strong> — плавные переходы между состояниями DOM.</li>
+            <li><strong><code>accent-color</code>, <code>scrollbar-color</code>, <code>scrollbar-gutter</code></strong> — UI-плюшки.</li>
+            <li><strong>Logical properties</strong>: <code>padding-inline</code>, <code>margin-block</code>, <code>inset</code> вместо <code>top/left</code> — для RTL/LTR совместимости.</li>
+            <li><strong><code>clamp()</code>, <code>min()</code>, <code>max()</code></strong> — современная типографика и fluid sizing.</li>
+            <li><strong>CSS-переменные с <code>@property</code></strong> — типизированные, анимируемые.</li>
+          </ol>
+
+          <p><strong>Ресурсы:</strong></p>
+          <ul>
+            <li><a href="https://web.dev/css" target="_blank" rel="noopener">web.dev/css</a> — Google Web.dev, must-read.</li>
+            <li><a href="https://www.youtube.com/@KevinPowell" target="_blank" rel="noopener">Kevin Powell на YouTube</a> — лучший CSS-канал, всё бесплатно.</li>
+            <li><a href="https://css-tricks.com" target="_blank" rel="noopener">css-tricks.com</a> — энциклопедия.</li>
+            <li><a href="https://defensivecss.dev" target="_blank" rel="noopener">defensivecss.dev</a> — оборонительный CSS от Ahmad Shadeed.</li>
+            <li><a href="https://smolcss.dev" target="_blank" rel="noopener">smolcss.dev</a> — короткие сниппеты.</li>
+          </ul>
+
+          <p><strong>Практика:</strong></p>
+          <ol>
+            <li>Переверстать главную страницу <code>EuroThemeWP</code> БЕЗ jquery, используя только Grid + Container Queries + <code>:has()</code>.</li>
+            <li>Сделать карточный layout с subgrid для выравнивания внутренностей карточек по строкам.</li>
+            <li>Реализовать ScrollMagic-эффект через нативный <code>IntersectionObserver</code>.</li>
+          </ol>
+
+          <h4>2.4.2. Vue.js 3 (60 часов)</h4>
+          <p>Ты планируешь учить по <a href="https://ru.vuejs.org" target="_blank" rel="noopener">ru.vuejs.org</a> — правильный выбор. План:</p>
+
+          <p><strong>Этап 1 — Основы (15 часов):</strong></p>
+          <ol>
+            <li>Реактивность: <code>ref</code>, <code>reactive</code>, <code>computed</code>, <code>watch</code>, <code>watchEffect</code>.</li>
+            <li>SFC (Single File Component): <code>&lt;script setup&gt;</code>, <code>&lt;template&gt;</code>, <code>&lt;style scoped&gt;</code>.</li>
+            <li>Template syntax: <code>v-bind</code>, <code>v-on</code>, <code>v-if</code>, <code>v-for</code>, <code>v-model</code>, <code>v-show</code>, modifiers.</li>
+            <li>Props, emits, defineProps, defineEmits, defineModel (Vue 3.4+).</li>
+            <li>Slots: default, named, scoped.</li>
+            <li>Provide/inject.</li>
+            <li>Lifecycle hooks: <code>onMounted</code>, <code>onUnmounted</code>, <code>onUpdated</code>.</li>
+          </ol>
+
+          <p><strong>Этап 2 — Архитектура (20 часов):</strong></p>
+          <ol>
+            <li><strong>Composition API глубоко</strong>: composables (аналог React hooks), правила naming (<code>useUserStore</code>, <code>useFetch</code>), composables возвращают <code>ref</code>/<code>reactive</code>.</li>
+            <li><strong>Pinia</strong> — стейт-менеджер, стандарт после Vuex. Stores, actions, getters, plugins.</li>
+            <li><strong>Vue Router 4</strong>: маршруты, динамические сегменты, guards (<code>beforeEach</code>, <code>beforeEnter</code>), lazy loading.</li>
+            <li>Async компоненты, <code>&lt;Suspense&gt;</code>.</li>
+            <li>Teleport (порталы), Transition/TransitionGroup.</li>
+          </ol>
+
+          <p><strong>Этап 3 — Tooling (10 часов):</strong></p>
+          <ol>
+            <li><strong>Vite</strong> — настройка, плагины, env-переменные, alias, build optimizations.</li>
+            <li>ESLint + Prettier + конфиг для Vue.</li>
+            <li><strong>VueUse</strong> — коллекция готовых composables (<a href="https://vueuse.org" target="_blank" rel="noopener">vueuse.org</a>).</li>
+            <li><strong>Headless UI</strong>: Radix Vue, Headless UI Vue — для accessible-компонентов без стилей.</li>
+          </ol>
+
+          <p><strong>Этап 4 — Продвинуто (15 часов):</strong></p>
+          <ol>
+            <li><strong>TypeScript в Vue</strong> — это must для 2026: типизация props, emits, slots, composables.</li>
+            <li>SSR / SSG через <strong>Nuxt 3</strong> (ознакомительно).</li>
+            <li>Тестирование: Vitest + Vue Test Utils.</li>
+            <li>Анимации через <code>&lt;Transition&gt;</code> и интеграция с GSAP.</li>
+          </ol>
+
+          <p><strong>Ресурсы:</strong></p>
+          <ul>
+            <li><strong>Документация</strong>: <a href="https://ru.vuejs.org" target="_blank" rel="noopener">ru.vuejs.org</a> — главный источник.</li>
+            <li><a href="https://www.vuemastery.com" target="_blank" rel="noopener">Vue Mastery</a> — лучший платный (есть и бесплатные курсы) ресурс, фронт от автора Vue.</li>
+            <li><a href="https://vueschool.io/courses/the-vuejs-3-master-class" target="_blank" rel="noopener">The Vue 3 Masterclass от Vue School</a> — большой курс.</li>
+            <li><a href="https://www.youtube.com/@PurpleSchool" target="_blank" rel="noopener">Антон Ларичев / PurpleSchool</a> — на русском, отличный курс по Vue 3 + TS на YouTube и платно на purpleschool.ru.</li>
+            <li><strong>«Vue.js. Шаблоны и лучшие практики»</strong> Пабло Фьоретти, 2023 — на русском.</li>
+          </ul>
+
+          <p><strong>Практика:</strong></p>
+          <ol>
+            <li>Сделать SPA-блог на Vue 3 + TS + Pinia + Vue Router, с роутами <code>/</code>, <code>/posts/:slug</code>, <code>/admin</code>, <code>/login</code>. Backend — REST на Laravel или WP REST API.</li>
+            <li>Composable <code>useFetch</code> с типизацией и retry/cancel.</li>
+            <li>Pinia store для авторизации с persist через <code>pinia-plugin-persistedstate</code>.</li>
+          </ol>
+
+          <h4>2.4.3. Сборка и Tooling</h4>
+          <ul>
+            <li><strong>Vite</strong> (стандарт 2024+).</li>
+            <li><strong>PostCSS</strong> + Autoprefixer + cssnano.</li>
+            <li><strong>ESLint flat config</strong> (новый формат с 2024).</li>
+            <li><strong>Prettier</strong>, конфиг с <code>singleQuote: true</code>, <code>semi: false</code> или твой стиль.</li>
+            <li><strong>Husky + lint-staged</strong> — пре-коммит хуки для линтера.</li>
+            <li><strong>changesets</strong> или <strong>semantic-release</strong> для версионирования (для пакетов).</li>
+          </ul>
+        </section>
+
+        <section id="section-2-5">
+          <h3>2.5. JavaScript / TypeScript</h3>
+
+          <h4>2.5.1. JavaScript глубже (30 часов)</h4>
+          <p>Твоя шпаргалка покрывает 80% синтаксиса. Закрой следующие пробелы:</p>
+          <ol>
+            <li><strong>Event loop</strong>: macrotasks (setTimeout, I/O) vs microtasks (Promise.then, queueMicrotask), task queue, animation frame queue. Это <strong>спрашивают на каждом собесе</strong> и в обязательном порядке.</li>
+            <li><strong><code>this</code></strong>: 5 правил привязки (default, implicit, explicit с call/apply/bind, new, arrow). Это твоя слабая зона — судя по конспекту, ты понимаешь стрелочные, но не до конца уверен в правилах.</li>
+            <li><strong>Прототипы глубже</strong>: <code>__proto__</code> vs <code>prototype</code>, <code>Object.getPrototypeOf</code>, <code>Object.setPrototypeOf</code>, prototype chain lookup.</li>
+            <li><strong><code>Proxy</code> и <code>Reflect</code></strong> — основа реактивности Vue 3 и MobX.</li>
+            <li><strong><code>Symbol</code></strong>, well-known symbols (<code>Symbol.iterator</code>, <code>Symbol.asyncIterator</code>).</li>
+            <li><strong>Iterators и Generators</strong> (<code>function*</code>, <code>yield</code>, <code>for...of</code> под капотом).</li>
+            <li><strong><code>Map</code>, <code>Set</code>, <code>WeakMap</code>, <code>WeakSet</code></strong> — когда какой выбирать.</li>
+            <li><strong><code>structuredClone()</code></strong> (2022) — нативное глубокое клонирование, заменяет твой трюк с JSON.parse/stringify.</li>
+            <li><strong>Optional chaining <code>?.</code></strong> и <strong>nullish coalescing <code>??</code></strong>.</li>
+            <li><strong><code>AbortController</code></strong> — для отмены fetch.</li>
+            <li><strong><code>Promise.all</code> vs <code>Promise.allSettled</code> vs <code>Promise.any</code> vs <code>Promise.race</code></strong> — когда какой.</li>
+            <li><strong>Top-level await</strong> в ESM-модулях.</li>
+            <li><strong>Dynamic import</strong> <code>import('./module.js').then(...)</code> — для code splitting.</li>
+          </ol>
+
+          <p><strong>Ресурсы:</strong></p>
+          <ul>
+            <li><strong><a href="https://learn.javascript.ru" target="_blank" rel="noopener">learn.javascript.ru</a></strong> — Илья Кантор. <strong>На русском. Бесплатно. Лучший ресурс по JS в мире.</strong> Серьёзно. Прочитай весь.</li>
+            <li><strong>«You Don't Know JS» Kyle Simpson</strong> (2-е изд., 2020) — на английском, бесплатно на <a href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">GitHub</a>.</li>
+            <li><strong>«Eloquent JavaScript»</strong> Marijn Haverbeke (4-е изд., 2024) — <a href="https://eloquentjavascript.net" target="_blank" rel="noopener">eloquentjavascript.net</a>, бесплатно.</li>
+            <li><strong>«Выразительный JavaScript»</strong> — есть русский перевод <a href="https://karmazzin.gitbook.io/eloquentjavascript_ru/" target="_blank" rel="noopener">karmazzin.gitbook.io</a>.</li>
+          </ul>
+
+          <h4>2.5.2. TypeScript (40 часов)</h4>
+
+          <p><strong>Этап 1 — Основы (15 часов):</strong></p>
+          <ol>
+            <li>Базовые типы: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>bigint</code>, <code>null</code>, <code>undefined</code>, <code>void</code>, <code>never</code>, <code>unknown</code>, <code>any</code>.</li>
+            <li>Литеральные типы: <code>'GET' | 'POST'</code>, <code>1 | 2 | 3</code>.</li>
+            <li>Union (<code>|</code>) и Intersection (<code>&amp;</code>).</li>
+            <li>Type aliases vs interfaces (когда что).</li>
+            <li>Generics: <code>Array&lt;T&gt;</code>, <code>Promise&lt;T&gt;</code>, кастомные generics.</li>
+            <li>Тип функции, contextual typing.</li>
+            <li>Type narrowing: <code>typeof</code>, <code>instanceof</code>, <code>in</code>, discriminated unions, type predicates (<code>x is User</code>).</li>
+            <li>Optional, readonly, indexed access (<code>User['name']</code>).</li>
+          </ol>
+
+          <p><strong>Этап 2 — Продвинуто (15 часов):</strong></p>
+          <ol>
+            <li><strong>Utility types</strong>: <code>Partial</code>, <code>Required</code>, <code>Readonly</code>, <code>Pick</code>, <code>Omit</code>, <code>Record</code>, <code>Exclude</code>, <code>Extract</code>, <code>NonNullable</code>, <code>ReturnType</code>, <code>Parameters</code>, <code>Awaited</code>.</li>
+            <li><strong>Conditional types</strong>: <code>T extends U ? X : Y</code>, <code>infer</code>.</li>
+            <li><strong>Mapped types</strong>: <code>{ [K in keyof T]: ... }</code>, key remapping через <code>as</code>.</li>
+            <li><strong>Template literal types</strong>: <code>`on${Capitalize&lt;EventName&gt;}`</code>.</li>
+            <li>Declaration merging, module augmentation.</li>
+            <li><code>tsconfig.json</code>: <code>strict</code>, <code>noImplicitAny</code>, <code>strictNullChecks</code>, <code>paths</code>.</li>
+            <li>Декораторы (TC39 Stage 3, есть в TS 5+).</li>
+            <li>Type-safe utilities: <code>satisfies</code> (TS 4.9+), <code>const</code> type parameters.</li>
+          </ol>
+
+          <p><strong>Этап 3 — В реальной работе (10 часов):</strong></p>
+          <ol>
+            <li>TypeScript + Vue 3 (Composition API).</li>
+            <li>TypeScript в Node.js + Express/Nest.</li>
+            <li>Zod / Valibot для runtime-валидации со схемами + типы.</li>
+            <li>tRPC — typesafe API без OpenAPI.</li>
+          </ol>
+
+          <p><strong>Ресурсы:</strong></p>
+          <ul>
+            <li><strong>Главный</strong>: <a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank" rel="noopener">TypeScript Handbook</a> (есть <a href="https://typescript-lang.ru/docs/" target="_blank" rel="noopener">русский перевод</a>).</li>
+            <li><strong><a href="https://www.totaltypescript.com" target="_blank" rel="noopener">Total TypeScript</a></strong> Matt Pocock — лучший практический курс. Beginners бесплатно, Pro платно.</li>
+            <li><strong><a href="https://github.com/type-challenges/type-challenges" target="_blank" rel="noopener">Type Challenges</a></strong> — 200+ задачек на типы.</li>
+            <li><strong>«Programming TypeScript»</strong> Boris Cherny, O'Reilly (2-е изд., 2024).</li>
+            <li><strong>YouTube</strong>: <a href="https://www.youtube.com/@mattpocockuk" target="_blank" rel="noopener">Matt Pocock</a>, <a href="https://www.youtube.com/@jherr" target="_blank" rel="noopener">Jack Herrington</a>.</li>
+          </ul>
+
+          <p><strong>Практика:</strong></p>
+          <ol>
+            <li>Типизировать одну из твоих существующих JS-функций (например, <code>useFetch</code>) с generics.</li>
+            <li>Решить 30 задач из <code>type-challenges</code> уровня easy/medium.</li>
+            <li>Написать утилитарный тип <code>DeepReadonly&lt;T&gt;</code> и <code>DeepPartial&lt;T&gt;</code> самостоятельно.</li>
+          </ol>
+        </section>
+
+        <section id="section-2-6">
+          <h3>2.6. Архитектура, Clean Code, Design Patterns</h3>
+
+          <h4>Что учить</h4>
+
+          <p><strong>SOLID</strong> (на примерах из твоего PHP-кода):</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Принцип</th><th>Расшифровка</th><th>Пример нарушения в <code>functions.php</code></th><th>Как исправить</th></tr></thead>
+              <tbody>
+                <tr><td><strong>S</strong> Single Responsibility</td><td>Один класс — одна причина изменения</td><td><code>functions.php</code> делает 30 разных вещей</td><td>Разбить на классы: <code>DoctorPostType</code>, <code>DoctorRepository</code>, <code>DepartmentCache</code>, <code>RestApi</code></td></tr>
+                <tr><td><strong>O</strong> Open/Closed</td><td>Открыт для расширения, закрыт для модификации</td><td>Чтобы добавить новый тип уникальных значений (помимо departments/buildings), копируешь <code>get_unique_*</code></td><td>Сделать <code>AbstractUniqueMetaCollector</code> с абстрактным методом <code>getMetaKey()</code></td></tr>
+                <tr><td><strong>L</strong> Liskov Substitution</td><td>Подкласс заменяет родителя без сюрпризов</td><td>Если у тебя <code>DepartmentCollector extends AbstractCollector</code>, методы должны возвращать тот же тип</td><td>Соблюдать контракты, не выбрасывать новые исключения</td></tr>
+                <tr><td><strong>I</strong> Interface Segregation</td><td>Не заставляй клиента зависеть от методов, которыми он не пользуется</td><td>—</td><td>Делать узкие интерфейсы: <code>Cacheable</code>, <code>Loggable</code>, <code>Validatable</code></td></tr>
+                <tr><td><strong>D</strong> Dependency Inversion</td><td>Зависишь от абстракций, не от реализаций</td><td><code>get_field('euro_import_section_title', $id)</code> — прямая зависимость от ACF</td><td>Внедрять <code>MetaProvider</code> через интерфейс, в тестах подменять на мок</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>GoF паттерны</strong> (выучить 7 ключевых, остальные по мере встреч):</p>
+          <ol>
+            <li><strong>Factory Method</strong> — создание объектов через метод фабрики (когда тип зависит от условия).</li>
+            <li><strong>Singleton</strong> — единственный экземпляр (WP <code>Plugin::getInstance()</code>, но aware что это антипаттерн в долгосрочной перспективе).</li>
+            <li><strong>Observer</strong> — pub/sub. WordPress hooks — это именно observer.</li>
+            <li><strong>Strategy</strong> — взаимозаменяемые алгоритмы (разные стратегии сортировки докторов).</li>
+            <li><strong>Repository</strong> — изоляция доступа к данным (<code>DoctorRepository</code> поверх <code>WP_Query</code>).</li>
+            <li><strong>Adapter</strong> — адаптер несовместимых интерфейсов.</li>
+            <li><strong>Decorator</strong> — добавление поведения без наследования.</li>
+          </ol>
+
+          <p><strong>Чистая архитектура (Clean Architecture):</strong></p>
+          <ul>
+            <li>Слои: Entities → Use Cases → Interface Adapters → Frameworks &amp; Drivers.</li>
+            <li>Dependency Rule: зависимости идут только внутрь.</li>
+            <li>Зачем: ядро бизнес-логики не зависит от Laravel/WordPress/Vue.</li>
+          </ul>
+
+          <p><strong>DDD-light</strong> (на уровне middle достаточно):</p>
+          <ul>
+            <li>Entity (имеет identity), Value Object (только значения), Aggregate Root.</li>
+            <li>Ubiquitous Language — называй классы как бизнес.</li>
+            <li>Bounded Context — границы предметной области.</li>
+          </ul>
+
+          <p><strong>Рефакторинг</strong> по Фаулеру:</p>
+          <ul>
+            <li>Extract Method, Extract Class, Move Method.</li>
+            <li>Replace Conditional with Polymorphism.</li>
+            <li>Replace Magic Number with Symbolic Constant.</li>
+          </ul>
+
+          <h4>Ресурсы</h4>
+          <ul>
+            <li><strong>Главная книга</strong>: «Чистый код» Роберт Мартин, изд. 2025 (Питер).</li>
+            <li>«Чистая архитектура» Роберт Мартин, 2023.</li>
+            <li>«Рефакторинг» Мартин Фаулер, 2-е изд. (2018, переведено в 2020).</li>
+            <li>«Паттерны проектирования» GoF (классика, есть в РФ-переводах).</li>
+            <li><a href="https://refactoring.guru/ru" target="_blank" rel="noopener">refactoring.guru</a> — лучший русскоязычный гайд по паттернам и рефакторингу.</li>
+            <li>«Совершенный код» Стив Макконнелл (2-е изд., классика, обязательно).</li>
+            <li>«Domain-Driven Design Distilled» Vaughn Vernon — короткая (200 стр), хватит на уровне middle.</li>
+          </ul>
+
+          <h4>Практика</h4>
+          <ol>
+            <li><strong>Рефакторинг <code>functions.php</code> темы <code>eurotheme</code></strong> под SOLID. Это лучший практический проект года.</li>
+            <li>На каждый из 7 паттернов написать <strong>свой пример</strong> на PHP и на TypeScript.</li>
+            <li>Прочитать любой популярный open-source плагин (например, <a href="https://github.com/Yoast/wordpress-seo" target="_blank" rel="noopener">Yoast SEO</a>) и пронаблюдать паттерны на практике.</li>
+          </ol>
+
+          <h4>Критерий освоения</h4>
+          <blockquote>
+            <p>Можешь объяснить SOLID на примере из своего кода. Видишь нарушения архитектуры в чужом коде и можешь предложить рефакторинг. Знаешь 7+ паттернов и применил каждый хотя бы раз.</p>
+          </blockquote>
+        </section>
+
+        <section id="section-2-7">
+          <h3>2.7. Тестирование</h3>
+
+          <h4>Что учить</h4>
+
+          <p><strong>Пирамида тестов:</strong></p>
+          <ul>
+            <li><strong>Unit</strong> (много, быстрые): тестируют одну функцию/класс изолированно.</li>
+            <li><strong>Integration</strong> (меньше): несколько компонентов вместе (например, контроллер + БД через тестовую БД).</li>
+            <li><strong>E2E</strong> (мало, дорогие): UI-тесты через реальный браузер (Playwright/Cypress).</li>
+          </ul>
+
+          <p><strong>Стек:</strong></p>
+          <ul>
+            <li><strong>PHP</strong>: <a href="https://pestphp.com" target="_blank" rel="noopener">Pest</a> (более современный синтаксис) или PHPUnit. WordPress: <a href="https://make.wordpress.org/core/handbook/testing/automated-testing/phpunit/" target="_blank" rel="noopener">WP_UnitTestCase</a> или <a href="https://brain-wp.github.io/BrainMonkey/" target="_blank" rel="noopener">Brain Monkey</a> для мок-функций WP.</li>
+            <li><strong>JavaScript/TS</strong>: <a href="https://vitest.dev" target="_blank" rel="noopener">Vitest</a> (стандарт 2024+) или Jest. Для Vue: <a href="https://test-utils.vuejs.org" target="_blank" rel="noopener">Vue Test Utils</a>.</li>
+            <li><strong>E2E</strong>: <a href="https://playwright.dev" target="_blank" rel="noopener">Playwright</a> — стандарт 2024–2026. Cypress сдаёт позиции.</li>
+          </ul>
+
+          <p><strong>Концепции:</strong></p>
+          <ol>
+            <li>AAA (Arrange–Act–Assert).</li>
+            <li>Mocks vs Stubs vs Spies vs Fakes.</li>
+            <li>Test doubles в PHP через Mockery или встроенный PHPUnit.</li>
+            <li>Test isolation, <code>beforeEach</code>/<code>afterEach</code>.</li>
+            <li>Снэпшот-тестирование (для UI).</li>
+            <li>Coverage (стремиться к ~70–80%, не к 100% — это анти-цель).</li>
+            <li>TDD — Red/Green/Refactor (опционально, но полезно знать).</li>
+          </ol>
+
+          <p><strong>Пример Pest-теста для <code>DoctorRepository</code>:</strong></p>
+
+<pre><code class="language-php">&lt;?php
+
+use EuroDoctors\Repositories\DoctorRepository;
+
+it('returns unique department names', function () {
+    $repo = new DoctorRepository();
+    Brain\Monkey\Functions\when('get_posts')-&gt;justReturn([1, 2, 3]);
+    Brain\Monkey\Functions\when('get_field')
+        -&gt;alias(fn () =&gt; [['euro_import_section_title' =&gt; 'Кардиология']]);
+
+    $departments = $repo-&gt;getUniqueDepartments();
+
+    expect($departments)-&gt;toBe(['Кардиология' =&gt; 'Кардиология']);
+});</code></pre>
+
+          <h4>Ресурсы</h4>
+          <ul>
+            <li><a href="https://pestphp.com/docs" target="_blank" rel="noopener">pestphp.com/docs</a></li>
+            <li><a href="https://vitest.dev/guide" target="_blank" rel="noopener">vitest.dev/guide</a></li>
+            <li><a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener">playwright.dev/docs/intro</a></li>
+            <li><strong>Книга</strong>: «Принципы юнит-тестирования» Владимир Хориков (2020, переведена 2021) — настольная.</li>
+            <li><strong>YouTube</strong>: Каналы по TDD на Laracasts.</li>
+          </ul>
+
+          <h4>Практика</h4>
+          <ol>
+            <li>Написать 10 Pest-тестов на свой код в <code>EuroThemeWP</code>.</li>
+            <li>Написать Vitest-тесты для composable <code>useFetch</code> в Vue.</li>
+            <li>Один Playwright-сценарий: «логин → создание поста → проверка отображения».</li>
+          </ol>
+        </section>
+
+        <section id="section-2-8">
+          <h3>2.8. Performance, Security, Debugging</h3>
+
+          <h4>2.8.1. Performance (15 часов)</h4>
+
+          <p><strong>Web Vitals (стандарт Google 2024+):</strong></p>
+          <ul>
+            <li><strong>LCP</strong> (Largest Contentful Paint) &lt; 2.5s — крупный контент виден.</li>
+            <li><strong>INP</strong> (Interaction to Next Paint) &lt; 200ms — заменил FID в 2024. Отзывчивость интерфейса.</li>
+            <li><strong>CLS</strong> (Cumulative Layout Shift) &lt; 0.1 — стабильность layout.</li>
+          </ul>
+
+          <p><strong>WP Performance:</strong></p>
+          <ol>
+            <li>Object Cache через <strong>Redis</strong> (через <code>redis-cache</code> плагин).</li>
+            <li>Page Cache: <strong>LiteSpeed Cache</strong> (если на сервере LiteSpeed) или <strong>W3 Total Cache</strong> / <strong>WP Super Cache</strong>.</li>
+            <li><strong>Query Monitor</strong> — must-have плагин для разработки, показывает все SQL-запросы и хуки.</li>
+            <li>Optimize images: WebP/AVIF через Imagify/ShortPixel.</li>
+            <li>Lazy loading (нативный <code>loading="lazy"</code>).</li>
+            <li>Critical CSS inline + остальной CSS асинхронно.</li>
+            <li>Asset minification и concatenation.</li>
+            <li>CDN через Cloudflare (есть бесплатный план).</li>
+            <li>Удаление неиспользуемых плагинов и скриптов.</li>
+          </ol>
+
+          <p><strong>Frontend Performance:</strong></p>
+          <ol>
+            <li>Bundle splitting через Vite.</li>
+            <li>Tree shaking.</li>
+            <li>Lazy load routes в Vue Router.</li>
+            <li><code>&lt;img loading="lazy" decoding="async"&gt;</code>.</li>
+            <li>Preload critical resources.</li>
+          </ol>
+
+          <p><strong>Инструменты:</strong></p>
+          <ul>
+            <li><a href="https://pagespeed.web.dev" target="_blank" rel="noopener">PageSpeed Insights</a> — Google official.</li>
+            <li><a href="https://www.webpagetest.org" target="_blank" rel="noopener">WebPageTest</a> — детальная диагностика.</li>
+            <li><a href="https://developer.chrome.com/docs/devtools/performance" target="_blank" rel="noopener">Chrome DevTools Performance tab</a> — must learn.</li>
+          </ul>
+
+          <h4>2.8.2. Security (15 часов)</h4>
+
+          <p><strong>OWASP Top 10 (2021, актуально и в 2026):</strong></p>
+          <ol>
+            <li><strong>Broken Access Control</strong> — самая частая ошибка.</li>
+            <li><strong>Cryptographic Failures</strong> — слабое хеширование (MD5/SHA1), отсутствие HTTPS.</li>
+            <li><strong>Injection</strong> (SQL, NoSQL, OS Command, LDAP) — для PHP: использовать prepared statements (<code>$wpdb-&gt;prepare</code>).</li>
+            <li><strong>Insecure Design</strong> — дыры в архитектуре.</li>
+            <li><strong>Security Misconfiguration</strong> — дефолтные пароли, дебаг в проде, открытые <code>.git/</code>.</li>
+            <li><strong>Vulnerable and Outdated Components</strong> — старые версии WP/плагинов.</li>
+            <li><strong>Identification and Authentication Failures</strong> — слабые пароли, нет rate limiting.</li>
+            <li><strong>Software and Data Integrity Failures</strong> — npm/composer от неизвестных мейнтейнеров.</li>
+            <li><strong>Security Logging and Monitoring Failures</strong> — нет логов, нет алертов.</li>
+            <li><strong>Server-Side Request Forgery (SSRF)</strong>.</li>
+          </ol>
+
+          <p><strong>WordPress security:</strong></p>
+          <ol>
+            <li><strong>Nonces</strong>: <code>wp_create_nonce('action')</code>, <code>wp_verify_nonce($nonce, 'action')</code>, <code>check_admin_referer</code>.</li>
+            <li><strong>Sanitization</strong>: <code>sanitize_text_field</code>, <code>sanitize_email</code>, <code>sanitize_url</code>, <code>wp_kses</code>.</li>
+            <li><strong>Escaping</strong>: <code>esc_html</code>, <code>esc_attr</code>, <code>esc_url</code>, <code>esc_js</code>. Принцип: <strong>late escaping</strong> (на выходе, не на входе).</li>
+            <li><code>$wpdb-&gt;prepare()</code> — всегда, никогда не конкатенация строк в SQL.</li>
+            <li>Capabilities: <code>current_user_can('edit_posts')</code> перед каждым админ-действием.</li>
+            <li>Wordfence / Sucuri / iThemes Security plugins.</li>
+            <li>Двухфакторная аутентификация админа (плагин Two-Factor).</li>
+          </ol>
+
+          <p><strong>Frontend security:</strong></p>
+          <ol>
+            <li><strong>CSP</strong> (Content Security Policy) — header <code>Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-xxx';</code>.</li>
+            <li><strong>CORS</strong> — <code>Access-Control-Allow-Origin</code>.</li>
+            <li><strong>XSS</strong> — экранирование при выводе, <code>v-html</code> в Vue только если уверен.</li>
+            <li><strong>CSRF</strong> — токены, SameSite cookies.</li>
+            <li><strong>JWT</strong> — храни в httpOnly cookie, не в localStorage.</li>
+          </ol>
+
+          <h4>2.8.3. Debugging (10 часов)</h4>
+          <ul>
+            <li><strong>Xdebug</strong> в PHP: установка, конфиг (<code>xdebug.mode=develop,debug,coverage</code>), интеграция с VSCode/PhpStorm. Шаговая отладка — это уровень middle, без неё ты не Middle.</li>
+            <li><strong>WP_DEBUG</strong>, <code>WP_DEBUG_LOG</code>, <code>WP_DEBUG_DISPLAY</code> в <code>wp-config.php</code>.</li>
+            <li><a href="https://wordpress.org/plugins/query-monitor/" target="_blank" rel="noopener">Query Monitor</a> — must.</li>
+            <li>Chrome DevTools: Sources (debugger, breakpoints), Network (waterfall, timing), Performance (flame graph), Memory (heap snapshots).</li>
+            <li>Vue DevTools для отладки реактивности и Pinia.</li>
+            <li><code>console.table</code>, <code>console.time/timeEnd</code>, <code>console.trace</code>, <code>console.group</code>.</li>
+            <li>Logs aggregation: Sentry, Bugsnag (для production).</li>
+          </ul>
+
+          <h4>Ресурсы по этой секции</h4>
+          <ul>
+            <li>«Web Application Security» Andrew Hoffman (O'Reilly, 2024).</li>
+            <li><a href="https://cheatsheetseries.owasp.org" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a> — золотой стандарт.</li>
+            <li><a href="https://web.dev/learn/performance" target="_blank" rel="noopener">Web.dev Performance</a> — Google.</li>
+            <li><strong>Книга</strong>: «Высоконагруженные приложения» Мартин Клеппманн (Designing Data-Intensive Applications, 2019, переведена). Тяжёлая, но обязательная для Middle+.</li>
+          </ul>
+        </section>
+
+        <section id="section-2-9">
+          <h3>2.9. Git и рабочие процессы</h3>
+
+          <blockquote>
+            <p>Базу ты знаешь (add/commit/push/pull). Закрой пробел до middle-уровня.</p>
+          </blockquote>
+
+          <h4>Темы</h4>
+          <ol>
+            <li><strong>Internals</strong>: что такое blob, tree, commit, refs. Понимание, что коммит — это снапшот всего дерева, а не diff.</li>
+            <li><strong>Branching</strong>: <code>git branch</code>, <code>git switch</code>, <code>git checkout -b</code>.</li>
+            <li><strong>Merge vs Rebase</strong>: когда что использовать. Rebase для feature-веток перед PR, merge для интеграции готовых веток в main.</li>
+            <li><strong>Interactive rebase</strong>: <code>git rebase -i HEAD~5</code> — squash, reword, edit, drop коммитов.</li>
+            <li><strong><code>git cherry-pick</code></strong> — перенос отдельного коммита.</li>
+            <li><strong><code>git stash</code></strong> — временно отложить изменения. <code>git stash pop</code>, <code>git stash list</code>.</li>
+            <li><strong><code>git reflog</code></strong> — журнал всех HEAD-перемещений. Лучший друг при «я всё сломал».</li>
+            <li><strong><code>git reset --soft/--mixed/--hard</code></strong> — три уровня отката.</li>
+            <li><strong><code>git revert</code></strong> — антикоммит (создаёт новый коммит, отменяющий предыдущий). Безопасно для shared веток.</li>
+            <li><strong>Конфликты</strong>: чтение маркеров <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD ... ======= ... &gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, <code>git mergetool</code>.</li>
+            <li><strong><code>git bisect</code></strong> — бинарный поиск коммита, в котором появился баг.</li>
+            <li><strong><code>.gitignore</code></strong>, <code>.gitattributes</code>, локальные <code>.git/info/exclude</code>.</li>
+            <li><strong>Workflows</strong>:
+              <ul>
+                <li><strong>GitFlow</strong> — develop/main/release/feature/hotfix. Тяжеловесный, для регулируемых релизов.</li>
+                <li><strong>GitHub Flow</strong> — main + короткоживущие feature-ветки + PR. Проще, для большинства команд.</li>
+                <li><strong>Trunk-based development</strong> — все мерджат в main часто, ветки живут &lt; 1 день. Высокая зрелость команды.</li>
+              </ul>
+            </li>
+            <li><strong>Conventional Commits</strong>: <code>feat:</code>, <code>fix:</code>, <code>chore:</code>, <code>docs:</code>, <code>refactor:</code>, <code>test:</code>. Стандарт для автоматизации changelog.</li>
+            <li><strong>PR review культура</strong>: маленькие PR (&lt; 400 строк), описательный title, скриншоты для UI, чек-лист.</li>
+            <li><strong>Signing commits</strong> (GPG или SSH-key).</li>
+          </ol>
+
+          <h4>Ресурсы</h4>
+          <ul>
+            <li><strong><a href="https://git-scm.com/book/ru/v2" target="_blank" rel="noopener">Pro Git</a></strong> — Скотт Чакон, на русском, бесплатно. <strong>Прочитай главы 1–7. Это база.</strong></li>
+            <li><strong><a href="https://learngitbranching.js.org" target="_blank" rel="noopener">learngitbranching.js.org</a></strong> — лучший интерактивный тренажёр, есть русский.</li>
+            <li><strong><a href="https://ohshitgit.com" target="_blank" rel="noopener">Oh Shit, Git!?!</a></strong> — рецепты «я всё сломал».</li>
+            <li><strong><a href="https://www.conventionalcommits.org/ru/v1.0.0/" target="_blank" rel="noopener">Conventional Commits spec</a></strong>.</li>
+          </ul>
+
+          <h4>Практика</h4>
+          <ol>
+            <li><strong>Каждый день — 1 commit</strong>. Хоть в личный pet, хоть в <code>learning-notes</code> репозиторий.</li>
+            <li>Сделать interactive rebase для squash 5 коммитов в один.</li>
+            <li>Разрешить умышленный merge-конфликт в учебном репо.</li>
+            <li><code>git bisect</code> найти, в каком коммите ты сломал линт.</li>
+          </ol>
+        </section>
+      </section>
+
+      <hr>
+
+      <section id="section-3">
+        <h2>Раздел 3. Computer Science Fundamentals</h2>
+
+        <blockquote>
+          <p>Без CS-фундамента ты будешь Middle «нанимаемым в WP-агентство». С ним — Middle, проходящим собес в продуктовую компанию. Это твой пропуск на следующий уровень.</p>
+        </blockquote>
+
+        <h3>3.1. Зачем это middle-разработчику</h3>
+        <ul>
+          <li>Это <strong>обязательно спрашивают</strong> на собесах в продуктовые компании РФ (Яндекс, VK, Авито, Озон, Wildberries, Сбер) и любые зарубежные.</li>
+          <li>Без понимания Big-O ты не можешь принимать инженерные решения: например, выбор между Array и Set, между HashMap и сортированным массивом.</li>
+          <li>Без понимания HTTP/TCP/DNS ты не понимаешь, почему сайт тормозит и как его ускорить.</li>
+        </ul>
+
+        <section id="section-3-2">
+          <h3>3.2. Уровень 1 — обязательно для Middle (50 часов)</h3>
+
+          <h4>3.2.1. Алгоритмы и структуры данных (30 часов)</h4>
+
+          <p><strong>Big-O нотация:</strong></p>
+          <ul>
+            <li>Понимать O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ).</li>
+            <li>Уметь оценить сложность своих циклов.</li>
+            <li>Знать, что хэш-таблица — O(1) на доступ, массив с поиском — O(n).</li>
+          </ul>
+
+          <p><strong>Структуры данных:</strong></p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Структура</th><th>Что</th><th>Когда использовать</th></tr></thead>
+              <tbody>
+                <tr><td>Array</td><td>Упорядоченный список</td><td>Когда нужен порядок и доступ по индексу O(1)</td></tr>
+                <tr><td>Linked List</td><td>Связный список</td><td>Когда часты вставки/удаления в начало (O(1)), редко доступ по индексу</td></tr>
+                <tr><td>Hash Table / Map / Object</td><td>Ключ-значение</td><td>Когда нужен O(1) поиск по ключу</td></tr>
+                <tr><td>Set</td><td>Уникальные значения</td><td>Уникальность, пересечение/объединение</td></tr>
+                <tr><td>Stack (LIFO)</td><td>Стек</td><td>Undo/redo, парсинг скобок, DFS</td></tr>
+                <tr><td>Queue (FIFO)</td><td>Очередь</td><td>BFS, обработка событий, очереди задач</td></tr>
+                <tr><td>Binary Search Tree</td><td>Бинарное дерево поиска</td><td>Сортированный поиск O(log n)</td></tr>
+                <tr><td>Heap (приоритетная очередь)</td><td>Куча</td><td>Top-K, Dijkstra</td></tr>
+                <tr><td>Graph</td><td>Граф</td><td>Социальные сети, маршруты, зависимости</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Алгоритмы:</strong></p>
+          <ol>
+            <li><strong>Сортировки</strong>: Bubble (O(n²) — только понять), Merge sort (O(n log n)), Quick sort (avg O(n log n), worst O(n²)).</li>
+            <li><strong>Поиск</strong>: Linear O(n), Binary O(log n) — только в отсортированном массиве.</li>
+            <li><strong>Two pointers</strong> — техника для массивов и строк.</li>
+            <li><strong>Sliding window</strong> — для подстрок/подмассивов.</li>
+            <li><strong>Recursion и memoization</strong> — основа динамического программирования.</li>
+          </ol>
+
+          <p><strong>Где практиковать:</strong></p>
+          <ul>
+            <li><a href="https://leetcode.com" target="_blank" rel="noopener">LeetCode</a> — план: <strong>100 Easy + 50 Medium за год</strong>. Не больше 1 в день. Не нужно решать Hard — это для FAANG-собесов.</li>
+            <li><a href="https://neetcode.io/practice" target="_blank" rel="noopener">NeetCode 150</a> — куратор-подборка, лучший roadmap.</li>
+            <li><a href="https://www.codewars.com" target="_blank" rel="noopener">Codewars</a> — задачи помельче, можно решать по утрам.</li>
+          </ul>
+
+          <p><strong>Ресурсы:</strong></p>
+          <ul>
+            <li><strong>«Грокаем алгоритмы»</strong> Адитья Бхаргава — лучшая первая книга. На русском, с картинками, 250 страниц.</li>
+            <li><strong>«Алгоритмы. Построение и анализ»</strong> Кормен (CLRS) — академический стандарт. Тяжело, можно пробежаться по главам, не читать целиком.</li>
+            <li><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50 от Harvard</a> — бесплатный, обзорный курс по CS. Английский, есть субтитры.</li>
+            <li><strong>YouTube</strong>: <a href="https://www.youtube.com/@abdul_bari" target="_blank" rel="noopener">Abdul Bari Algorithms</a> — лучший англоязычный канал.</li>
+          </ul>
+
+          <h4>3.2.2. Сети и протоколы (10 часов)</h4>
+          <ol>
+            <li><strong>OSI и TCP/IP модели</strong> (на пальцах).</li>
+            <li><strong>HTTP</strong>: методы (GET/POST/PUT/PATCH/DELETE/OPTIONS), статусы (1xx/2xx/3xx/4xx/5xx — особенно 301 vs 302, 401 vs 403, 422), заголовки.</li>
+            <li><strong>HTTPS, TLS handshake</strong> базово.</li>
+            <li><strong>HTTP/2</strong> (мультиплексирование, server push устарел), <strong>HTTP/3 (QUIC)</strong> — реализован в Nginx 1.25+.</li>
+            <li><strong>TCP vs UDP</strong> (TCP — гарантия доставки, UDP — быстро без гарантий).</li>
+            <li><strong>DNS</strong>: A, AAAA, CNAME, MX, TXT записи. TTL.</li>
+            <li><strong>Cookies</strong>: Secure, HttpOnly, SameSite (Strict/Lax/None).</li>
+            <li><strong>CORS</strong> — preflight (OPTIONS), simple/complex requests.</li>
+            <li><strong>WebSockets</strong> vs <strong>Server-Sent Events</strong> vs <strong>long-polling</strong>.</li>
+          </ol>
+
+          <p><strong>Ресурсы:</strong></p>
+          <ul>
+            <li><a href="https://linkmeup.gitbook.io/sdsm/" target="_blank" rel="noopener">«Сети для самых маленьких»</a> — linkmeup, бесплатно, на русском.</li>
+            <li><a href="https://http3-explained.haxx.se" target="_blank" rel="noopener">HTTP/3 explained</a> — Daniel Stenberg (автор curl).</li>
+            <li><a href="https://howdns.works" target="_blank" rel="noopener">How DNS works</a> — комикс-объяснение.</li>
+          </ul>
+
+          <h4>3.2.3. Архитектура веб-приложений (10 часов)</h4>
+          <ol>
+            <li>Client-server модель.</li>
+            <li>REST principles: stateless, идемпотентность (GET/PUT/DELETE), ресурсы как существительные.</li>
+            <li><strong>REST vs GraphQL vs gRPC vs WebSocket</strong> — когда что.</li>
+            <li>Кэширование на уровнях: browser, CDN, reverse proxy (Nginx), application, БД.</li>
+            <li>Sessions vs JWT (плюсы и минусы каждого).</li>
+            <li>Базовые принципы масштабирования: vertical vs horizontal.</li>
+          </ol>
+        </section>
+
+        <section id="section-3-3">
+          <h3>3.3. Уровень 2 — желательно для сильного Middle (30 часов)</h3>
+          <ol>
+            <li><strong>Графы</strong>: BFS, DFS, Dijkstra (кратчайший путь), топологическая сортировка.</li>
+            <li><strong>Динамическое программирование</strong> — введение: задача о рюкзаке, числа Фибоначчи с мемоизацией, longest common subsequence.</li>
+            <li><strong>Жадные алгоритмы</strong>.</li>
+            <li><strong>Хэширование</strong>: хэш-функции, коллизии, открытая адресация vs цепочки.</li>
+            <li><strong>Криптография базово</strong>: симметричная (AES) vs асимметричная (RSA, ECC), TLS handshake, хеширование паролей (bcrypt, argon2id — НЕ MD5/SHA1).</li>
+            <li><strong>Многопоточность концептуально</strong>: race condition, deadlock, мьютекс. PHP — однопоточный per request, JS — event loop, но Web Workers + atomic operations есть.</li>
+            <li><strong>Базы данных глубже</strong>: B-Tree индексы (как работают), CAP-теорема, ACID vs BASE.</li>
+          </ol>
+        </section>
+
+        <section id="section-3-4">
+          <h3>3.4. Уровень 3 — на потом (отложить до Senior)</h3>
+          <ul>
+            <li>Низкоуровневые ОС: процессы vs потоки на уровне ядра, контекстное переключение, страничная память.</li>
+            <li>Компиляторы и парсеры (если только не делаешь свой DSL).</li>
+            <li>Продвинутые алгоритмы: сегментные деревья, suffix arrays, max flow.</li>
+            <li>Машинное обучение (отдельная вселенная).</li>
+            <li>Низкоуровневое сетевое программирование (sockets, TCP retransmissions).</li>
+          </ul>
+        </section>
+
+        <section id="section-3-5">
+          <h3>3.5. Стратегия изучения CS</h3>
+          <ul>
+            <li><strong>Не пытайся выучить за раз</strong> — это растягивается на годы у всех.</li>
+            <li><strong>Полчаса в день LeetCode/Codewars</strong> — лучше, чем 4 часа раз в две недели.</li>
+            <li><strong>Решай задачи в РЕАЛЬНОМ языке</strong> (PHP/JS/TS), а не C++. На собесах в JS-/PHP-команды принимают JS/PHP-решения.</li>
+            <li><strong>Объясняй решение вслух</strong> — на собесах половина балла за коммуникацию.</li>
+          </ul>
+        </section>
+      </section>
+
+      <hr>
+
+      <section id="section-4">
+        <h2>Раздел 4. Рекомендации по росту</h2>
+
+        <section id="section-4-1">
+          <h3>4.1. Личные проекты для портфолио</h3>
+
+          <blockquote>
+            <p><strong>Правило</strong>: один большой проект &gt; десять маленьких. Один <strong>отполированный</strong> проект &gt; сто незавершённых.</p>
+          </blockquote>
+
+          <h4>Проект 1 — «WordPress Doctor Booking Plugin» (4 месяца)</h4>
+          <p><strong>Что:</strong> превратить твою кастомную систему записи к врачам (которая сейчас разбросана по <code>EuroThemeWP/inc/appointments/</code>) в отдельный плагин уровня production.</p>
+
+          <p><strong>Стек:</strong></p>
+          <ul>
+            <li>PHP 8.3 + WordPress</li>
+            <li>Composer + PSR-4 + namespace <code>EuroDoctors\</code></li>
+            <li>ACF Pro как dependency или собственные мета-боксы</li>
+            <li>Pest для тестов (≥ 30 тестов)</li>
+            <li>WP-CLI команды (<code>wp doctors:cache:flush</code>, <code>wp doctors:import</code>)</li>
+            <li>REST API endpoint v2 с JWT</li>
+            <li>Документация README + CHANGELOG + английский Quick Start</li>
+          </ul>
+
+          <p><strong>Зачем:</strong> это твоя реальная задача, превращённая в open-source. Можно показать на собесе. Резюмирует знание PHP, WP, ООП, тестов.</p>
+
+          <p><strong>Где выложить:</strong> GitHub, opensource license (MIT). Можно подать в WordPress Plugin Directory.</p>
+
+          <h4>Проект 2 — «Mini-CRM» Laravel + Vue 3 SPA (3 месяца)</h4>
+          <p><strong>Что:</strong> мини-CRM для агентства/студии:</p>
+          <ul>
+            <li>Клиенты (CRUD)</li>
+            <li>Проекты, связанные с клиентами</li>
+            <li>Задачи в Kanban-доске</li>
+            <li>Time tracking</li>
+            <li>Простая отчётность</li>
+          </ul>
+
+          <p><strong>Стек:</strong></p>
+          <ul>
+            <li>Backend: <strong>Laravel 11</strong> + <strong>PostgreSQL</strong> (НЕ MySQL — учись на PostgreSQL, он стандарт) + Sanctum (auth)</li>
+            <li>Frontend: <strong>Vue 3</strong> + <strong>TypeScript</strong> + <strong>Pinia</strong> + Vue Router + <strong>Vite</strong> + <strong>Vue Query</strong> (TanStack Query)</li>
+            <li>UI: <strong>Tailwind CSS</strong> + <strong>Headless UI Vue</strong> или <strong>Radix Vue</strong></li>
+            <li>Testing: Pest (backend), Vitest + Vue Test Utils + Playwright (frontend)</li>
+            <li>Deploy: VPS + docker-compose + GitHub Actions</li>
+            <li>Domain: <code>crm.your-name.dev</code> через Cloudflare</li>
+          </ul>
+
+          <p><strong>Зачем:</strong> показывает full-stack компетенции, современный стек, понимание SPA-архитектуры. Самый ценный для зарубежных собесов.</p>
+
+          <h4>Проект 3 — Telegram-бот на Node.js + TypeScript (1 месяц)</h4>
+          <p><strong>Что:</strong> что-то реально полезное лично тебе. Например:</p>
+          <ul>
+            <li>Бот «напомни мне в Х время сделать Y».</li>
+            <li>Бот для отслеживания твоего бюджета изучения (часы по темам).</li>
+            <li>Бот-парсер вакансий с hh.ru с фильтрацией по стеку.</li>
+          </ul>
+
+          <p><strong>Стек:</strong></p>
+          <ul>
+            <li><strong>Node.js 22 LTS</strong> + <strong>TypeScript</strong></li>
+            <li><strong>grammY</strong> или <strong>Telegraf</strong> для Telegram API</li>
+            <li><strong>PostgreSQL</strong> или SQLite + <strong>Prisma</strong> ORM</li>
+            <li><strong>Redis</strong> для кэша и rate limiting</li>
+            <li><strong>BullMQ</strong> для отложенных задач (напоминаний)</li>
+            <li>Docker, deploy на бесплатный fly.io или дешёвый VPS</li>
+          </ul>
+
+          <p><strong>Зачем:</strong> покрывает Node.js, TS, очереди, бот-API, продакшен на маленьком масштабе.</p>
+        </section>
+
+        <section id="section-4-2">
+          <h3>4.2. Презентация опыта</h3>
+
+          <h4>GitHub</h4>
+          <ol>
+            <li><strong>Закрепи 3–4 проекта в профиле</strong> (pin repositories). Только лучшие.</li>
+            <li><strong>README с скриншотами</strong> и <strong>demo-ссылкой</strong> для каждого проекта. README — это твоё лицо. Без хорошего README — проекта нет.</li>
+            <li><strong>Английский README</strong> для зарубежного рынка. Дополнительно русский — для РФ.</li>
+            <li><strong><code>CONTRIBUTING.md</code></strong> и <strong><code>LICENSE</code></strong> — мелочь, но показывает зрелость.</li>
+            <li><strong>Activity graph</strong> — зелёненькое каждую неделю. Это не самоцель, но даёт сигнал «человек живой».</li>
+          </ol>
+
+          <h4>Резюме</h4>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Раздел</th><th>Что писать</th></tr></thead>
+              <tbody>
+                <tr><td>Шапка</td><td>Имя, контакты, <strong>позиция (Middle Fullstack Developer)</strong>, фото опционально</td></tr>
+                <tr><td>Стек одной строкой</td><td>"PHP 8 / WordPress / Laravel / Vue 3 / TypeScript / MariaDB / Redis / Docker / Nginx / GitHub Actions" — это то, что парсят ATS</td></tr>
+                <tr><td>Опыт</td><td>Не «верстал страницы», а <strong>что улучшил</strong>: «снизил LCP с 4.5s до 1.8s, перенёс тему на namespaced PSR-4 архитектуру, написал 50 unit-тестов»</td></tr>
+                <tr><td>Проекты</td><td>2–3 лучших с ссылками на GitHub и demo</td></tr>
+                <tr><td>Образование</td><td>Если есть профильное — указать. Если нет — курсы Stepik/Hexlet/Laracasts</td></tr>
+                <tr><td>Soft</td><td>Английский (уровень), готовность к relocate</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Длина: 1–2 страницы. Не больше.</strong> Никто не читает 5 страниц.</p>
+
+          <h4>LinkedIn</h4>
+          <ul>
+            <li>Заполни полностью, ВСЕ поля.</li>
+            <li>Скиллы — те же из резюме.</li>
+            <li>Open to work режим — когда готов.</li>
+            <li>Английская версия профиля + русская.</li>
+          </ul>
+
+          <h4>Habr, dev.to</h4>
+          <ul>
+            <li>Раз в месяц — статья. Темы: «Как я перевёл WP-тему на PSR-4», «Профилирование Vue 3 c Vue DevTools», «Деплой WordPress через GitHub Actions». Это растит твою публичную ценность.</li>
+          </ul>
+
+          <h4>Собеседования</h4>
+          <ol>
+            <li><strong>Английский</strong> — must хотя бы B1 для чтения и B1+ для общения. Сейчас у тебя, скорее всего, A2/B1. План: <a href="https://lingualeo.com" target="_blank" rel="noopener">Lingualeo</a>, <a href="https://www.duolingo.com" target="_blank" rel="noopener">Duolingo</a>, английские технические видео без субтитров, чтение <a href="https://news.ycombinator.com" target="_blank" rel="noopener">hacker news</a>.</li>
+            <li><strong>Системные собесы</strong>: учи <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer</a>.</li>
+            <li><strong>Behavioral</strong> (для зарубежных): STAR-метод — Situation, Task, Action, Result.</li>
+          </ol>
+        </section>
+
+        <section id="section-4-3">
+          <h3>4.3. Метрики самопроверки (что должен уметь сам)</h3>
+
+          <h4>Через 3 месяца</h4>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-check-id="m3-1"><span>Развернуть WP на чистом Ubuntu VPS за вечер с HTTPS и бэкапом.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m3-2"><span>Объяснить SOLID на примерах из своего кода.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m3-3"><span>Прочитать <code>EXPLAIN</code> и предложить индекс.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m3-4"><span>Написать 10 Pest-тестов.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m3-5"><span>Сделать interactive rebase.</span></label></li>
+          </ul>
+
+          <h4>Через 6 месяцев</h4>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-check-id="m6-1"><span>Написать кастомный WP-плагин с PSR-4, Composer, namespaces, тестами.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m6-2"><span>Поднять локальное окружение в docker-compose (PHP-FPM + Nginx + MariaDB + Redis + Adminer).</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m6-3"><span>Развернуть Laravel-приложение с миграциями и Sanctum auth.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m6-4"><span>Написать первую страницу на Vue 3 + Composition API + Pinia.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m6-5"><span>Разобраться с собственным <code>tsconfig.json</code> и типизировать функцию с generics.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m6-6"><span>Настроить GitHub Actions для лёгкого проекта.</span></label></li>
+          </ul>
+
+          <h4>Через 9 месяцев</h4>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-check-id="m9-1"><span>Закончить Проект 1 (<code>Doctor Booking Plugin</code>).</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m9-2"><span>Сделать MVP Проекта 2 (<code>Mini-CRM</code>): минимум CRUD клиентов + аутентификация + 2 страницы на Vue.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m9-3"><span>Решить 50 задач LeetCode (Easy + первые Medium).</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m9-4"><span>Понимать Big-O любого своего кода.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m9-5"><span>Защититься от OWASP Top 10 в своих проектах сознательно.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m9-6"><span>Прочитать «Чистый код» и «Чистая архитектура».</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m9-7"><span>Английский — читать без словаря техническую документацию.</span></label></li>
+          </ul>
+
+          <h4>Через 12 месяцев</h4>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-check-id="m12-1"><span>Полностью закончить Проект 2 (CRM) с деплоем, бэкапами и мониторингом.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m12-2"><span>Закончить Проект 3 (Telegram-бот на Node + TS).</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m12-3"><span>Знать <code>Redis</code> как кэш и очередь (BullMQ или Horizon).</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m12-4"><span>Уметь развернуть CI/CD в GitLab CI или GitHub Actions для своих проектов.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m12-5"><span>Сделать одну продакшен-оптимизацию: web vitals «зелёные» (LCP &lt;2.5s, INP &lt;200ms, CLS &lt;0.1) на боевом сайте.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m12-6"><span>Написать 2–3 статьи на Habr/dev.to.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m12-7"><span>Английский — B1, можешь пройти короткое интервью на английском.</span></label></li>
+          </ul>
+
+          <h4>Через 14 месяцев — самопроверка «я Middle?»</h4>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-check-id="m14-1"><span>Беру задачу «спроектировать REST API на 20 endpoints с авторизацией, кэшем, тестами, деплоем» — ВИЖУ как делать, не паникую.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m14-2"><span>Беру задачу «сайт лежит, надо разобраться» — иду в логи, читаю <code>journalctl</code>, смотрю <code>htop</code>, проверяю Nginx-конфиг, нахожу причину за час.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m14-3"><span>Беру задачу «нужно оптимизировать страницу с LCP 5s» — измеряю, профилирую, оптимизирую, измеряю.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m14-4"><span>На код-ревью <strong>вижу нарушения SOLID</strong> и могу аргументированно объяснить, почему это плохо.</span></label></li>
+            <li><label><input type="checkbox" data-check-id="m14-5"><span>Самостоятельно нахожу свои ошибки в коде через тесты до того, как QA её найдёт.</span></label></li>
+          </ul>
+
+          <blockquote class="callout callout-success">
+            <p>Если эти 5 пунктов закрыты — ты <strong>уверенный Middle</strong>. Можно собеседоваться в продуктовые компании и зарубежные.</p>
+          </blockquote>
+        </section>
+
+        <section id="section-4-4">
+          <h3>4.4. Soft skills и режим</h3>
+
+          <h4>Notion / Obsidian — твоя вторая память</h4>
+          <p>Заведи личную базу знаний:</p>
+          <ul>
+            <li><strong>Daily notes</strong> — что узнал за день (5 минут перед сном).</li>
+            <li><strong>MOC (Map of Content)</strong> на каждую большую тему: «PHP», «Vue», «DevOps».</li>
+            <li><strong>Cheat sheets</strong> — твои текущие PDF-шпаргалки перенеси в Notion, расширяй.</li>
+            <li><strong>Snippets</strong> — копии полезных кусков конфигов nginx, docker-compose, и т.д.</li>
+          </ul>
+          <p>Это не для красоты — это для <strong>внешней памяти</strong>, чтобы не учить одно и то же 3 раза.</p>
+
+          <h4>Английский</h4>
+          <p>Сейчас у тебя, скорее всего, A2 / низкий B1. Цель на год — <strong>технический B1+ / B2</strong>.</p>
+          <p>План:</p>
+          <ul>
+            <li>15 мин/день Duolingo или Lingualeo.</li>
+            <li>1 серия в неделю на английском с английскими субтитрами (Friends, Silicon Valley).</li>
+            <li>Слушай Lex Fridman / Theo / Web Dev Simplified — английский программистов простой.</li>
+            <li>Раз в месяц — час разговора с тутором (<code>italki.com</code>, $10–15/час).</li>
+            <li>Все технические видео — изначально на английском с английскими (НЕ русскими) субтитрами.</li>
+          </ul>
+
+          <h4>Режим работы</h4>
+          <ul>
+            <li><strong>Утро</strong> (1 час перед работой): теория — книга, документация. Голова свежая, лучше усваивается.</li>
+            <li><strong>Вечер</strong> (1.5 часа после работы): практика — код, проекты.</li>
+            <li><strong>Выходные</strong> (по 4 часа): большие куски — рефакторинг, пет-проекты, видеокурсы.</li>
+            <li><strong>Спорт + сон 7+ часов</strong> — это <strong>не опционально</strong>. Без них через 3 месяца выгоришь, и года не получится.</li>
+            <li><strong>Один полный выходной день в неделю — БЕЗ КОДА.</strong> Совсем. Это reset для мозга.</li>
+          </ul>
+
+          <h4>Anti-patterns (не делай)</h4>
+          <ol>
+            <li><strong>Не читай по 5 книг параллельно.</strong> Одна большая + 1 опциональная.</li>
+            <li><strong>Не прыгай между технологиями.</strong> Сначала PHP+SQL+DevOps до уверенности, потом Vue, потом Node. По выбранному гибридному плану.</li>
+            <li><strong>Не учи в стол.</strong> Каждая тема — практический проект или хотя бы упражнение. Без практики — нет знания.</li>
+            <li><strong>Не игнорируй pet-проекты в пользу теории.</strong> На собесах теория без практики видна на втором вопросе.</li>
+            <li><strong>Не используй ChatGPT/Claude как костыль.</strong> Используй как ассистента: «объясни», «проверь моё решение», но <strong>пиши код сам</strong>. Через 6 месяцев костыля у тебя атрофируются навыки и собес ты не сдашь.</li>
+            <li><strong>Не сравнивай себя с твиттер-блогерами.</strong> Они показывают highlight reel, не реальные часы рутины.</li>
+          </ol>
+        </section>
+      </section>
+
+      <hr>
+
+      <section id="appendices">
+        <h2>Приложения</h2>
+
+        <section id="appendix-a">
+          <h3>Приложение А. Книги (полный список по приоритетам)</h3>
+
+          <h4>Обязательные (читать первыми)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Книга</th><th>Автор</th><th>Год</th><th>Тема</th></tr></thead>
+              <tbody>
+                <tr><td>Создаём динамические веб-сайты (7 изд.)</td><td>Робин Никсон</td><td>2025</td><td>PHP+MySQL+JS — основа</td></tr>
+                <tr><td>Разработка веб-приложений на WordPress</td><td>—</td><td>—</td><td>WP-практика</td></tr>
+                <tr><td>PHP 8: объекты, шаблоны и методики программирования (6 изд.)</td><td>Мэтт Зандстра</td><td>2023</td><td>ООП в PHP — главная</td></tr>
+                <tr><td>Современный PHP. Новые возможности и передовой опыт</td><td>Джош Локхарт</td><td>2024</td><td>Modern PHP</td></tr>
+                <tr><td>Изучаем SQL (3 изд.)</td><td>Алан Бьюли</td><td>2021</td><td>SQL для входа</td></tr>
+                <tr><td>Командная строка Linux. Полное руководство (2 изд.)</td><td>Уильям Шоттс</td><td>2020</td><td>Linux — must</td></tr>
+                <tr><td>Pro Git (бесплатно онлайн)</td><td>Скотт Чакон</td><td>2024</td><td>Git глубоко</td></tr>
+                <tr><td>Грокаем алгоритмы</td><td>Адитья Бхаргава</td><td>2017</td><td>Алгоритмы для входа</td></tr>
+                <tr><td>Чистый код</td><td>Роберт Мартин</td><td>2008/2025</td><td>Стиль и принципы</td></tr>
+                <tr><td>Чистая архитектура</td><td>Роберт Мартин</td><td>2017/2023</td><td>Архитектура</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Важные (после основ)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Книга</th><th>Автор</th><th>Год</th><th>Тема</th></tr></thead>
+              <tbody>
+                <tr><td>Совершенный код (2 изд.)</td><td>Стив Макконнелл</td><td>2004/2018</td><td>Классика инженерии</td></tr>
+                <tr><td>Рефакторинг (2 изд.)</td><td>Мартин Фаулер</td><td>2018/2020</td><td>Рефакторинг</td></tr>
+                <tr><td>Принципы юнит-тестирования</td><td>Владимир Хориков</td><td>2020/2021</td><td>Тестирование</td></tr>
+                <tr><td>High Performance MySQL (4 изд.)</td><td>Бэйрон Шварц</td><td>2022</td><td>MySQL/MariaDB тюнинг</td></tr>
+                <tr><td>Programming TypeScript (2 изд.)</td><td>Boris Cherny</td><td>2024</td><td>TS глубоко</td></tr>
+                <tr><td>Vue.js. Шаблоны и лучшие практики</td><td>Пабло Фьоретти</td><td>2023</td><td>Vue 3</td></tr>
+                <tr><td>Web Application Security</td><td>Andrew Hoffman</td><td>2024</td><td>Security</td></tr>
+                <tr><td>You Don't Know JS (2 изд., бесплатно на GitHub)</td><td>Kyle Simpson</td><td>2020</td><td>JS глубоко</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Опциональные (для роста до Senior)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Книга</th><th>Автор</th><th>Тема</th></tr></thead>
+              <tbody>
+                <tr><td>Designing Data-Intensive Applications</td><td>Martin Kleppmann</td><td>Высоконагрузки, must для Senior</td></tr>
+                <tr><td>Domain-Driven Design Distilled</td><td>Vaughn Vernon</td><td>DDD</td></tr>
+                <tr><td>Algorithms (4 изд.)</td><td>Sedgewick &amp; Wayne</td><td>Алгоритмы глубже</td></tr>
+                <tr><td>The Pragmatic Programmer (2 изд.)</td><td>Hunt &amp; Thomas</td><td>Философия инженерии</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="appendix-b">
+          <h3>Приложение Б. Курсы и платформы (2025–2026)</h3>
+
+          <h4>На русском (бесплатно или дёшево)</h4>
+          <ul>
+            <li><a href="https://learn.javascript.ru" target="_blank" rel="noopener">learn.javascript.ru</a> — Илья Кантор, бесплатно, эталон.</li>
+            <li><a href="https://ru.vuejs.org" target="_blank" rel="noopener">ru.vuejs.org</a> — официальная документация Vue 3.</li>
+            <li><a href="https://stepik.org" target="_blank" rel="noopener">Stepik</a> — много бесплатных курсов: SQL Антонова, Python от Bioinformatics, JS Учебник.</li>
+            <li><a href="https://hexlet.io" target="_blank" rel="noopener">Hexlet</a> — платно, но качественно. Trial курсы бесплатно.</li>
+            <li><a href="https://refactoring.guru/ru" target="_blank" rel="noopener">refactoring.guru</a> — паттерны и рефакторинг, бесплатно.</li>
+            <li><a href="https://sql-academy.org" target="_blank" rel="noopener">sql-academy.org</a> — ты уже там.</li>
+            <li><a href="https://doka.guide" target="_blank" rel="noopener">doka.guide</a> — современная веб-документация.</li>
+            <li><a href="https://htmlacademy.ru" target="_blank" rel="noopener">htmlacademy.ru</a> — фронтенд-курсы.</li>
+          </ul>
+
+          <h4>На английском (за реалистичные деньги)</h4>
+          <ul>
+            <li><a href="https://laracasts.com" target="_blank" rel="noopener">Laracasts</a> — $19/мес, лучший PHP/Laravel/Vue ресурс в мире.</li>
+            <li><a href="https://www.vuemastery.com" target="_blank" rel="noopener">Vue Mastery</a> — Vue от автора.</li>
+            <li><a href="https://frontendmasters.com" target="_blank" rel="noopener">Frontend Masters</a> — $39/мес, фронт глубоко.</li>
+            <li><a href="https://www.totaltypescript.com" target="_blank" rel="noopener">Total TypeScript</a> — Matt Pocock, TS practitioner.</li>
+            <li><a href="https://vueschool.io" target="_blank" rel="noopener">Vue School</a> — конкурент Vue Mastery.</li>
+            <li><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50</a> — бесплатно от Harvard.</li>
+            <li><a href="https://www.frontendpractice.com" target="_blank" rel="noopener">Frontend Practice</a> — реальные сайты для копирования.</li>
+          </ul>
+        </section>
+
+        <section id="appendix-v">
+          <h3>Приложение В. YouTube-каналы</h3>
+
+          <h4>Русский</h4>
+          <ul>
+            <li><a href="https://www.youtube.com/@webdesign-master" target="_blank" rel="noopener">Артём Ковардин (HTML/CSS, JS)</a> — отличный преподаватель.</li>
+            <li><a href="https://www.youtube.com/@LearnJavaScriptRU" target="_blank" rel="noopener">Илья Кантор</a> — фундамент JS.</li>
+            <li><a href="https://www.youtube.com/@PurpleSchool" target="_blank" rel="noopener">Антон Ларичев / PurpleSchool</a> — Vue + TS на русском.</li>
+            <li><a href="https://www.youtube.com/@UlbiTV" target="_blank" rel="noopener">Ulbi TV</a> — React/Vue/TS/Webpack — на русском, понятно.</li>
+            <li><a href="https://www.youtube.com/@advit2911" target="_blank" rel="noopener">ADV-IT</a> — DevOps на русском.</li>
+            <li><a href="https://www.youtube.com/@HowdyHo" target="_blank" rel="noopener">Хауди Хо</a> — расслабиться, общая инженерия на русском.</li>
+            <li><a href="https://www.youtube.com/@Listen-IT" target="_blank" rel="noopener">Listen IT</a> — CS-объяснения.</li>
+          </ul>
+
+          <h4>Английский</h4>
+          <ul>
+            <li><a href="https://www.youtube.com/@WebDevSimplified" target="_blank" rel="noopener">Web Dev Simplified</a> — Kyle, простой английский, отлично.</li>
+            <li><a href="https://www.youtube.com/@t3dotgg" target="_blank" rel="noopener">Theo - t3.gg</a> — современный TS-стек.</li>
+            <li><a href="https://www.youtube.com/@Fireship" target="_blank" rel="noopener">Fireship</a> — короткие 100-секундные видео на каждую тему.</li>
+            <li><a href="https://www.youtube.com/@jherr" target="_blank" rel="noopener">Jack Herrington</a> — глубокие TS/React/Node темы.</li>
+            <li><a href="https://www.youtube.com/@ThePrimeTimeagen" target="_blank" rel="noopener">ThePrimeagen</a> — обзоры, развлекательно, провокационно.</li>
+            <li><a href="https://www.youtube.com/@KevinPowell" target="_blank" rel="noopener">Kevin Powell</a> — CSS, лучший в мире.</li>
+            <li><a href="https://www.youtube.com/@mattpocockuk" target="_blank" rel="noopener">Matt Pocock</a> — TypeScript guru.</li>
+            <li><a href="https://www.youtube.com/@TechWorldwithNana" target="_blank" rel="noopener">TechWorld with Nana</a> — DevOps.</li>
+            <li><a href="https://www.youtube.com/@hnasr" target="_blank" rel="noopener">Hussein Nasser</a> — БД, бэкенд, протоколы.</li>
+            <li><a href="https://www.youtube.com/@ByteByteGo" target="_blank" rel="noopener">ByteByteGo</a> — system design.</li>
+            <li><a href="https://www.youtube.com/@abdul_bari" target="_blank" rel="noopener">Abdul Bari Algorithms</a> — алгоритмы.</li>
+          </ul>
+        </section>
+
+        <section id="appendix-g">
+          <h3>Приложение Г. Шаблон недели (10–15 часов)</h3>
+
+<pre><code class="language-text">Понедельник:   1.5ч утром (теория PHP/ООП по Зандстре) +
+               1ч  вечером (рефакторинг functions.php)         = 2.5ч
+
+Вторник:       1ч  утром (SQL Academy, JOINы)
+               1.5ч вечером (пет-проект CRM, backend)          = 2.5ч
+
+Среда:         1ч  утром (Vue Mastery / ru.vuejs.org)
+               1ч  вечером (пет-проект CRM, frontend)
+               30 мин LeetCode (1 Easy)                        = 2.5ч
+
+Четверг:       1ч  утром (DevOps: книга по Linux/Nginx)
+               1ч  вечером (практика DevOps на VPS-песочнице)  = 2ч
+
+Пятница:       1ч  утром (TypeScript Handbook)
+               30 мин LeetCode (1 Easy)                        = 1.5ч
+
+Суббота:       3-4ч глубокая работа над одним проектом
+               (полная фокус-сессия, ОДНА большая задача)      = 3-4ч
+
+Воскресенье:   ПОЛНЫЙ ОТДЫХ. Семья, спорт, прогулка, кино.
+               Никакого кода. Это не лень, это инвестиция в год.</code></pre>
+
+          <p><strong>Итого: ≈ 13 часов в неделю.</strong> Реалистично, без выгорания, с прогрессом.</p>
+        </section>
+
+        <section id="appendix-d">
+          <h3>Приложение Д. Что точно НЕ делать в ближайший год</h3>
+          <ol>
+            <li><strong>Не учить Rust / Go / Elixir.</strong> Соблазнительно, но не твоё. Сначала middle на PHP+TS+Vue.</li>
+            <li><strong>Не пытаться войти в ML/AI.</strong> Это отдельная вселенная на 2-3 года.</li>
+            <li><strong>Не лезть в Kubernetes до уверенного Docker.</strong></li>
+            <li><strong>Не бросать WordPress, пока есть деньги.</strong> Кормит — кормит. Параллельно растёшь в новый стек.</li>
+            <li><strong>Не пытаться выучить React параллельно с Vue.</strong> Выбрал Vue — иди до конца. React после, когда нужно будет.</li>
+            <li><strong>Не идти на собес в продуктовую компанию через 3 месяца.</strong> Завалишь, испортишь себе отношения с HR компании на полгода. Иди после 9–12 месяцев подготовки.</li>
+            <li><strong>Не отказывайся от наставника</strong> — у тебя он есть, это огромная фора. Раз в неделю — общение, разбор твоего кода.</li>
+          </ol>
+        </section>
+      </section>
+
+      <hr>
+
+      <section id="final">
+        <h2>Финальное слово</h2>
+
+        <p>Год — это много. За год ты пройдёшь путь от «фронтендер, который немного в WP» до <strong>уверенного Middle Fullstack Developer</strong>. Не за полгода. Не за три месяца. Кто говорит обратное — врёт.</p>
+
+        <p><strong>Но это произойдёт только если:</strong></p>
+        <ol>
+          <li>Ты <strong>ежедневно</strong> возвращаешься к плану. Не идеально, не каждый день по 3 часа, но возвращаешься.</li>
+          <li>Ты <strong>пишешь код руками</strong>. Не смотришь курсы, не читаешь книги — <strong>пишешь</strong>. Книги и курсы — это 30%. Код — это 70%.</li>
+          <li>Ты <strong>выкладываешь работу на GitHub</strong>. Любую. Без публичной точки роста сложно увидеть прогресс.</li>
+          <li>Ты <strong>не выгораешь</strong>. Воскресенья без кода, спорт, сон.</li>
+          <li>Ты <strong>общаешься с инженерами выше уровня</strong>. Наставник, чаты, конференции, митапы. Без среды не растёшь.</li>
+        </ol>
+
+        <blockquote class="callout callout-success">
+          <p>Через 14 месяцев перечитай этот документ. Если хотя бы 80% пунктов выполнено — ты Middle. Если 100% — ты сильный Middle и в начале пути к Senior.</p>
+        </blockquote>
+
+        <p class="final-cta"><strong>Удачи. И — главное — начни сегодня, не завтра.</strong></p>
+      </section>
+
+    </article>
+
+    <footer class="site-footer">
+      <p>Документ сделан как трекер прогресса. Отмечай чек-листы — состояние сохраняется в браузере (localStorage).</p>
+    </footer>
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="Наверх" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
